@@ -249,7 +249,7 @@ h1,h2,h3,h4{font-family:var(--font-heading);font-weight:700;line-height:1.2;colo
 .auth-facts b{font-family:var(--font-heading);font-size:1.25rem;color:#fff;margin-right:4px}
 .auth-main{display:flex;align-items:center;justify-content:center;padding:40px 20px}
 .auth-main .auth-wrap{margin:0;width:100%;max-width:400px;text-align:left}
-@media(max-width:860px){.auth-split{grid-template-columns:1fr}.auth-side{padding:28px 22px;gap:18px}.auth-head{font-size:1.4rem}.auth-tiles,.auth-facts{display:none}}
+@media(max-width:860px){.auth-split{grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:100vh}.auth-side{padding:28px 22px;gap:16px;justify-content:flex-start}.auth-points{gap:10px}.auth-points li{font-size:.88rem}.auth-main{align-items:flex-start;padding:28px 20px 48px}.auth-head{font-size:1.4rem}.auth-tiles,.auth-facts{display:none}}
 
 /* ── Admin portal ── */
 .admin-layout{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:start}
