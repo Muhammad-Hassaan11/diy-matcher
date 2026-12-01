@@ -1475,7 +1475,9 @@ function openAuth(login,note,projectId){
 function closeAuth(){
   pendingProject=null;
   document.getElementById('navbar').style.display='';
-  go(lastPublicPage);
+  const back=(['dashboard','admin','auth','detail'].includes(lastPublicPage)||!document.getElementById('page-'+lastPublicPage))?'home':lastPublicPage;
+  lastPublicPage=back;
+  go(back);
 }
 function renderNavUser(){
   const el=document.getElementById('navUser');
@@ -1527,7 +1529,11 @@ function go(page){
 }
 
 function goBack(){
-  go(previousPage);
+  if(previousPage==='wizard'&&lastResults.length){
+    document.getElementById('navbar').style.display='';
+    showPage('wizard');wizStep=3;showWizStep();return;
+  }
+  go(previousPage||'home');
 }
 
 /* ═══════════════════════════════════════════
