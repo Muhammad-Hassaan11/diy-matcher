@@ -249,7 +249,7 @@ h1,h2,h3,h4{font-family:var(--font-heading);font-weight:700;line-height:1.2;colo
 .auth-facts b{font-family:var(--font-heading);font-size:1.25rem;color:#fff;margin-right:4px}
 .auth-main{display:flex;align-items:center;justify-content:center;padding:40px 20px}
 .auth-main .auth-wrap{margin:0;width:100%;max-width:400px;text-align:left}
-@media(max-width:860px){.auth-split{grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:100vh}.auth-side{padding:28px 22px;gap:16px;justify-content:flex-start}.auth-points{gap:10px}.auth-points li{font-size:.88rem}.auth-main{align-items:flex-start;padding:28px 20px 48px}.auth-head{font-size:1.4rem}.auth-tiles,.auth-facts{display:none}}
+@media(max-width:860px){.auth-split{grid-template-columns:1fr}.auth-side{padding:28px 22px;gap:18px}.auth-head{font-size:1.4rem}.auth-tiles,.auth-facts{display:none}}
 
 /* ── Admin portal ── */
 .admin-layout{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:start}
@@ -685,6 +685,11 @@ h1,h2,h3,h4{font-family:var(--font-heading);font-weight:700;line-height:1.2;colo
 .vp-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--orange);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:1.7rem;padding-left:6px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .2s}
 .video-poster:hover .vp-play{transform:translate(-50%,-50%) scale(1.08)}
 .vp-note{position:absolute;left:16px;bottom:14px;background:rgba(255,255,255,.95);color:var(--navy);font-weight:600;font-size:.85rem;padding:6px 12px;border-radius:999px}
+
+#page-auth.page{padding:0}
+#page-auth .auth-split{min-height:100vh;min-height:100dvh;align-items:stretch}
+#page-auth .auth-side{min-height:100vh;min-height:100dvh;position:sticky;top:0;align-self:start;box-sizing:border-box}
+@media(max-width:860px){#page-auth .auth-side{min-height:auto;position:static}}
 
 /* ── Utils ── */
 .mt-sm{margin-top:8px}.mt-md{margin-top:16px}.mt-lg{margin-top:32px}
@@ -1360,10 +1365,54 @@ const PROJECTS=[
     desc:'Cut colourful fabric triangles and string them into bunting for a room or party.',
     mats:[11,23],mats_opt:[4],tools:[1,2,11,16],
     steps:['Make a cardboard triangle template, 15cm wide and 20cm tall','Trace and cut 12 triangles from fabric scraps','Fold the top edge of each triangle over the rope','Sew or glue the fold to hold it on the rope','Space triangles 3cm apart','Hang it across a wall or window'],
-    safety:['Keep scissors and needles away from small children']}
+    safety:['Keep scissors and needles away from small children']},  {id:59,title:'Toilet Roll Desk Organizer',cat:'recycling',diff:1,time:45,cost:30,
+    desc:'Cut empty toilet paper rolls to different heights and glue them into a colourful desk organizer.',
+    mats:[1,4],mats_opt:[2,6],tools:[1,2,11],
+    steps:['Collect 6 to 8 empty toilet paper rolls','Cut them to 3 or 4 different heights','Cover each roll with coloured paper or paint','Cut a cardboard base slightly bigger than the group','Glue the rolls standing up on the base, taller ones at the back','Let it dry and fill with pens, scissors and brushes'],
+    safety:['Cut cardboard on a mat, away from your fingers']},
+  {id:60,title:'Yarn Pom Pom Garland',cat:'decoration',diff:1,time:60,cost:100,
+    desc:'Make fluffy yarn pom poms with just your fingers and string them into a garland.',
+    mats:[12],mats_opt:[19],tools:[1,16],
+    steps:['Wrap yarn around three fingers about 60 times','Slide it off and tie a tight knot around the middle','Cut through all the loops on both sides','Fluff it up and trim it into a round ball','Make 15 to 20 pom poms in different colours','Thread them onto a long piece of yarn with a needle, spacing them evenly'],
+    safety:['Keep needles and scissors away from small children']},
+  {id:61,title:'Popsicle Stick Jewelry Box',cat:'decoration',diff:2,time:120,cost:150,
+    desc:'Glue popsicle sticks into a small box with a lid to keep rings, earrings and hair clips.',
+    mats:[18,5],mats_opt:[6,23,19],tools:[3,1,2],
+    steps:['Lay 9 sticks side by side and glue 2 cross sticks to make the base','Build the walls by stacking sticks in a log cabin pattern, gluing each corner','Stop when the walls are about 6 layers high','Make a lid the same way as the base, slightly bigger','Decorate the lid with jute, paint or beads','Let all the glue cool before using'],
+    safety:['Hot glue burns, keep a bowl of cold water nearby','Work on a heat safe surface']},
+  {id:62,title:'Painted CD Coasters',cat:'recycling',diff:1,time:45,cost:150,
+    desc:'Turn old CDs into bright painted coasters for cups and mugs.',
+    mats:[28,6],mats_opt:[25,11],tools:[10],
+    steps:['Wipe the CDs clean and dry','Paint a base colour on the printed side','Let it dry, then paint a simple pattern like dots, a mandala or flowers','Add a coat of varnish so water does not damage the paint','Glue a circle of fabric or felt underneath so it does not slide','Make a set of 4 to 6'],
+    safety:['Paint in a ventilated room','Do not use on very hot pans, only cups']},
+  {id:63,title:'Plastic Bottle Pen Holder',cat:'recycling',diff:1,time:30,cost:50,
+    desc:'Cut the bottom of a plastic bottle and decorate it into a pen and pencil holder.',
+    mats:[3,4],mats_opt:[2,6,20],tools:[1,4,11],
+    steps:['Mark a line 10cm from the bottom of the bottle','Cut along the line carefully','Smooth the cut edge with tape or ribbon','Wrap the outside with coloured paper or paint it','Add stickers or a ribbon trim','Fill it with pens and pencils'],
+    safety:['Cut edges of plastic are sharp, cover them with tape']},
+  {id:64,title:'No Sew Fabric Hair Bow',cat:'fashion',diff:1,time:30,cost:60,
+    desc:'Fold and glue a piece of fabric into a neat hair bow, no sewing machine needed.',
+    mats:[11,5],mats_opt:[19],tools:[1,3,2],
+    steps:['Cut a fabric rectangle of 14x14cm and a thin strip of 3x8cm','Fold the edges of the big piece into the middle and glue them','Pinch the middle to make the bow shape','Wrap the thin strip around the middle and glue it at the back','Glue a hair clip or elastic to the back','Let it cool before wearing'],
+    safety:['Hot glue tip is very hot, hold fabric with care']},
+  {id:65,title:'Easy Paper Flowers',cat:'paper_crafts',diff:1,time:30,cost:20,
+    desc:'Fold and cut coloured paper into flowers for cards, walls or a small bouquet.',
+    mats:[2,4],mats_opt:[27],tools:[1,11],
+    steps:['Cut paper into squares of 10x10cm','Fold each square in half three times into a thin triangle','Draw a petal curve at the top and cut along it','Unfold to get a flower shape','Make 3 flowers of slightly different sizes and stack them, gluing the centres','Roll a small paper strip for the centre and glue a stick behind as a stem'],
+    safety:['Use child safe scissors for younger makers']},
+  {id:66,title:'Wire Word Wall Art',cat:'decoration',diff:2,time:60,cost:80,
+    desc:'Bend wire into a word like your name or home with pliers to hang on the wall.',
+    mats:[10],mats_opt:[6],tools:[8,11,1],
+    steps:['Write the word in joined up handwriting on paper, about 20cm wide','Lay the wire over the drawing, starting from the first letter','Bend the wire along the lines using pliers','Make small loops for letters like l and e','Keep checking against your drawing as you go','Cut the extra wire and make a small loop at each end for hanging'],
+    safety:['Wire ends are sharp, bend them inward','Wear safety glasses when cutting wire']},
+  {id:67,title:'Cardboard Marble Run',cat:'home_utility',diff:2,time:120,cost:30,
+    desc:'Build a wall of ramps and tunnels from cardboard and tubes for marbles to race down.',
+    mats:[1,4],mats_opt:[6,20],tools:[1,4,3,11],
+    steps:['Use a big piece of cardboard as the back board','Cut tubes and strips into ramps and half pipes','Glue the first ramp at the top, tilted slightly downward','Add more ramps below, each going the opposite way like a zig zag','Add a funnel or tunnel for fun','Test with a marble after each new ramp and adjust the angle'],
+    safety:['Marbles are a choking hazard for small children','Use the cutter away from your body']}
 ];
 
-const VIDEOS={1: "2HIBc0zEfek", 2: "OXmo6vCADmo", 3: "pkD3W9DMdk8", 4: "kOh4ESc5Ec4", 5: "Av8iBIaG6Nc", 6: "-9hbsiJa9I4", 7: "0qdXT52dr0g", 8: "cbyxazhjDt8", 9: "j1bYZ8iffTw", 10: "RCUZCp-jlew", 11: "pZgyZ-mGQ-c", 12: "1EyhqT1gyrE", 13: "o_vyWKbk7FU", 14: "r8orRXdNDgw", 15: "O0MKcsTVGlM", 16: "pDT_ICTuVus", 17: "3_NWpeVY9-s", 18: "PHtCtB1m0Pw", 19: "OcN0C4qaIQU", 20: "ComKxjdPfjw", 21: "ztzRGJcOg18", 22: "76xWPTO1GhQ", 23: "5ebvpvnTkZw", 24: "Gz2myWJCieo", 25: "JlPp-v23aq8", 26: "HC2y2at4xko", 27: "9WsVvvS1QHg", 28: "WOiltYG4jjw", 29: "Bf1HfV9fMSA", 30: "4ip1EWyRbeQ", 31: "jt4OdHUqkmM", 32: "7V3CedUUcVs", 33: "y_Q9k7vY4AQ", 34: "c-D403LyiH0", 35: "F0FO6hKQbu4", 36: "oI5pI1rMXNQ", 37: "th7dLx-j5xs", 38: "Fc1O2O-mwT0", 39: "zatF1UuEXss", 40: "YgHoBsuUB8s", 41: "Twh0Onkb4vI", 42: "BBG7dSIe5Zc", 43: "ob0jHgnJL0g", 44: "GnFH9fLz9uE", 45: "vatrqToTKEE", 46: "GAlD_mxYCsQ", 47: "h9j2uz62DII", 48: "vM-lJTVHbvc", 49: "5IIGSRSFblM", 50: "1uFiFuIw7OA", 51: "9isIhtRu47g", 52: "lz07BPuFOTI", 53: "Q647yT1okOs", 54: "_bNfgwPz_7Q", 55: "n_JvAh9G3WE", 56: "-JaHRLJw5Hg", 57: "9yAhwb_W15o", 58: "Eau9EDiDVlg"};
+const VIDEOS={1: "2HIBc0zEfek", 2: "OXmo6vCADmo", 3: "pkD3W9DMdk8", 4: "kOh4ESc5Ec4", 5: "Av8iBIaG6Nc", 6: "-9hbsiJa9I4", 7: "0qdXT52dr0g", 8: "cbyxazhjDt8", 9: "j1bYZ8iffTw", 10: "RCUZCp-jlew", 11: "pZgyZ-mGQ-c", 12: "1EyhqT1gyrE", 13: "o_vyWKbk7FU", 14: "r8orRXdNDgw", 15: "O0MKcsTVGlM", 16: "pDT_ICTuVus", 17: "3_NWpeVY9-s", 18: "PHtCtB1m0Pw", 19: "OcN0C4qaIQU", 20: "ComKxjdPfjw", 21: "ztzRGJcOg18", 22: "76xWPTO1GhQ", 23: "5ebvpvnTkZw", 24: "Gz2myWJCieo", 25: "JlPp-v23aq8", 26: "HC2y2at4xko", 27: "9WsVvvS1QHg", 28: "WOiltYG4jjw", 29: "Bf1HfV9fMSA", 30: "4ip1EWyRbeQ", 31: "jt4OdHUqkmM", 32: "7V3CedUUcVs", 33: "y_Q9k7vY4AQ", 34: "c-D403LyiH0", 35: "F0FO6hKQbu4", 36: "oI5pI1rMXNQ", 37: "th7dLx-j5xs", 38: "Fc1O2O-mwT0", 39: "zatF1UuEXss", 40: "YgHoBsuUB8s", 41: "Twh0Onkb4vI", 42: "BBG7dSIe5Zc", 43: "ob0jHgnJL0g", 44: "GnFH9fLz9uE", 45: "vatrqToTKEE", 46: "GAlD_mxYCsQ", 47: "h9j2uz62DII", 48: "vM-lJTVHbvc", 49: "5IIGSRSFblM", 50: "1uFiFuIw7OA", 51: "9isIhtRu47g", 52: "lz07BPuFOTI", 53: "Q647yT1okOs", 54: "_bNfgwPz_7Q", 55: "n_JvAh9G3WE", 56: "-JaHRLJw5Hg", 57: "9yAhwb_W15o", 58: "Eau9EDiDVlg", 59: "gZXnz_WsRkE", 60: "bfSXkOnT3gI", 61: "SWbA-_he618", 62: "BFf5GjSsIzA", 63: "FvLsGF5udjo", 64: "Ytad3I3k7Gg", 65: "2JdCnjX-x84", 66: "UQYM6ib50hU", 67: "hM68fdfCelY"};
 /* ═══════════════════════════════════════════
    APP STATE
    ═══════════════════════════════════════════ */
@@ -2058,7 +2107,8 @@ function goCat(c){
    ═══════════════════════════════════════════ */
 const ADMIN_EMAIL='admin@diymatcher.com';
 let deletedIds=[];
-function saveCatalog(){ls('catalog',{projects:PROJECTS,videos:VIDEOS,materials:ALL_MATERIALS,tools:ALL_TOOLS,deleted:deletedIds})}
+let HIDDEN_PROJECTS=[];
+function saveCatalog(){ls('catalog',{projects:PROJECTS.concat(HIDDEN_PROJECTS),videos:VIDEOS,materials:ALL_MATERIALS,tools:ALL_TOOLS,deleted:deletedIds})}
 function loadCatalog(){
   const c=ls('catalog');if(!c)return;
   const seed=PROJECTS.slice(),deleted=c.deleted||[];
@@ -2115,6 +2165,7 @@ function renderAnalytics(){
   </div>`;
 }
 function renderAdminProjects(){
+  if(HIDDEN_PROJECTS.length&&isAdmin()){PROJECTS.push(...HIDDEN_PROJECTS.splice(0));}
   const q=(document.getElementById('apSearch')||{}).value||'';
   const list=PROJECTS.filter(p=>p.title.toLowerCase().includes(q.toLowerCase()));
   document.getElementById('adminMain').innerHTML=`
@@ -2239,6 +2290,23 @@ function deleteItem(kind,id){
    BOOT
    ═══════════════════════════════════════════ */
 window.addEventListener("scroll",()=>{const n=document.getElementById("navbar");if(n)n.classList.toggle("scrolled",window.scrollY>10)},{passive:true});
+function checkVideos(){
+  const ids=PROJECTS.map(p=>p.id).filter(id=>VIDEOS[id]);
+  let pending=ids.length,dead=[];
+  const done=()=>{
+    if(--pending>0)return;
+    if(!dead.length)return;
+    if(dead.length>ids.length/2)return;
+    dead.forEach(id=>{const i=PROJECTS.findIndex(p=>p.id===id);if(i>=0)HIDDEN_PROJECTS.push(...PROJECTS.splice(i,1))});
+    const page=(document.querySelector('.page.active')||{}).id||'';
+    if(page==='page-home')renderHome();
+    else if(page==='page-explore')renderExplore();
+    else if(page==='page-wizard'&&wizStep===3)runMatcher();
+  };
+  PROJECTS.filter(p=>!VIDEOS[p.id]).forEach(p=>dead.push(p.id));
+  if(!ids.length){pending=1;done();return}
+  ids.forEach(id=>{const im=new Image();im.onload=()=>{if(im.naturalWidth<=120)dead.push(id);done()};im.onerror=()=>{if(navigator.onLine!==false)dead.push(id);done()};im.src=`https://i.ytimg.com/vi/${VIDEOS[id]}/mqdefault.jpg`});
+}
 (function boot(){
   loadCatalog();
   seedAdmin();
@@ -2249,6 +2317,7 @@ window.addEventListener("scroll",()=>{const n=document.getElementById("navbar");
   }
   renderNavUser();
   go('home');
+  if(location.protocol!=='file:'||navigator.onLine)checkVideos();
 })();
 </script>
 </body>
