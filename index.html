@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIY Project Matcher</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20108%22%3E%3Cpath%20d%3D%22M16%2042%20A34%2034%200%201%201%2068%2071%20L64%2086%20L36%2086%20L32%2071%20A34%2034%200%200%201%2016%2042%20Z%22%20fill%3D%22%23F28C28%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2290%22%20width%3D%2228%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%231F2A44%22/%3E%3Crect%20x%3D%2239%22%20y%3D%2299%22%20width%3D%2222%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%231F2A44%22/%3E%3Cg%20fill%3D%22%23FFF4E3%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2244%22%20r%3D%2213%22/%3E%3Cg%3E%3Crect%20x%3D%2246.5%22%20y%3D%2225%22%20width%3D%227%22%20height%3D%228%22%20rx%3D%221%22/%3E%3C/g%3E%3Crect%20x%3D%2246.5%22%20y%3D%2225%22%20width%3D%227%22%20height%3D%228%22%20rx%3D%221%22%20transform%3D%22rotate%2845%2050%2044%29%22/%3E%3Crect%20x%3D%2246.5%22%20y%3D%2225%22%20width%3D%227%22%20height%3D%228%22%20rx%3D%221%22%20transform%3D%22rotate%2890%2050%2044%29%22/%3E%3Crect%20x%3D%2246.5%22%20y%3D%2225%22%20width%3D%227%22%20height%3D%228%22%20rx%3D%221%22%20transform%3D%22rotate%28135%2050%2044%29%22/%3E%3Crect%20x%3D%2246.5%22%20y%3D%2225%22%20width%3D%227%22%20height%3D%228%22%20rx%3D%221%22%20transform%3D%22rotate%28180%2050%2044%29%22/%3E%3Crect%20x%3D%2246.5%22%20y%3D%2225%22%20width%3D%227%22%20height%3D%228%22%20rx%3D%221%22%20transform%3D%22rotate%28225%2050%2044%29%22/%3E%3Crect%20x%3D%2246.5%22%20y%3D%2225%22%20width%3D%227%22%20height%3D%228%22%20rx%3D%221%22%20transform%3D%22rotate%28270%2050%2044%29%22/%3E%3Crect%20x%3D%2246.5%22%20y%3D%2225%22%20width%3D%227%22%20height%3D%228%22%20rx%3D%221%22%20transform%3D%22rotate%28315%2050%2044%29%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2244%22%20r%3D%225%22%20fill%3D%22%23F28C28%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── Reset ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FFF4E3;--sand:#f3e3c8;--kraft:#a67c52;--kraft-dark:#8b6240;
+  --orange:#F28C28;--orange-light:#fde0bd;--green:#5a8a4a;--green-bg:#e8f3e4;
+  --amber:#c89520;--amber-bg:#fef5dd;--red:#c05040;--red-bg:#fce8e5;
+  --text:#1F2A44;--navy:#1F2A44;--navy-soft:#2c3a5c;--text-light:#5b6478;--white:#fff;
+  --radius:12px;--radius-sm:8px;
+  --shadow:0 2px 12px rgba(90,60,30,.08);
+  --shadow-hover:0 4px 20px rgba(90,60,30,.14);
+  --font-heading:'Bricolage Grotesque',serif;
+  --font-body:'DM Sans',sans-serif;
+  --max-w:960px;
+}
+html{scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+body{font-family:var(--font-body);color:var(--text);background:var(--cream);line-height:1.6;min-height:100vh}
+h1,h2,h3,h4{font-family:var(--font-heading);font-weight:700;line-height:1.2;color:var(--navy)}
+
+/* ── Layout ── */
+.container{max-width:var(--max-w);margin:0 auto;padding:0 20px}
+.page{display:none;padding:24px 0 80px}
+.page.active{display:block}
+
+/* ── Navbar ── */
+.navbar{position:sticky;top:12px;z-index:90;padding:0 16px;margin-top:12px;pointer-events:none}
+.navbar .container{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;max-width:1120px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(31,42,68,.08);border-radius:999px;padding:0 10px 0 18px;box-shadow:0 6px 24px rgba(31,42,68,.08);transition:box-shadow .2s}
+.navbar.scrolled .container{box-shadow:0 10px 34px rgba(31,42,68,.16)}
+.nav-brand{font-family:var(--font-heading);font-size:1.15rem;font-weight:700;color:var(--navy);cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap;background:none;border:none}
+.nav-brand svg{width:28px;height:30px;transition:transform .3s}
+.nav-brand:hover svg{transform:rotate(-12deg)}
+.nav-links{display:flex;gap:2px;background:var(--cream);border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links button{background:none;border:none;font-family:var(--font-body);font-size:.9rem;font-weight:500;color:var(--navy);padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;}
+.nav-links button:hover{background:rgba(31,42,68,.07)}
+.nav-links button.active{background:var(--navy);color:#fff}
+.nav-user{display:flex;align-items:center;gap:8px}
+.nav-user span{font-size:.88rem;font-weight:600;color:var(--navy)}
+.nav-avatar{width:34px;height:34px;border-radius:50%;background:var(--orange);color:var(--navy);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.nav-user .btn{border-radius:999px}
+.btn-logout{border-radius:999px!important}
+@media(max-width:820px){.navbar .container{border-radius:20px;height:auto;flex-wrap:wrap;padding:10px 12px;gap:8px}.nav-links{order:3;width:100%}.nav-user span{display:none}}
+.btn-logout{background:none;border:1px solid var(--sand);font-size:.8rem;padding:5px 12px;border-radius:var(--radius-sm);cursor:pointer;color:var(--text-light);font-family:var(--font-body)}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-body);font-weight:600;font-size:.92rem;padding:12px 24px;border-radius:var(--radius-sm);border:none;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--orange);color:var(--navy)}
+.btn-primary:hover{background:var(--navy);color:#fff}
+.btn-secondary{background:var(--sand);color:var(--text)}
+.btn-secondary:hover{background:#e5ddd0}
+.btn-sm{padding:8px 16px;font-size:.82rem}
+.btn-outline{background:none;border:2px solid var(--kraft);color:var(--kraft)}
+.btn-outline:hover{background:var(--kraft);color:#fff}
+.btn-icon{width:38px;height:38px;padding:0;border-radius:50%;background:var(--sand);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;color:var(--text-light)}
+.btn-icon:hover{background:var(--orange-light);color:var(--orange)}
+.btn-icon.fav-active{background:var(--red-bg);color:var(--red)}
+
+/* ── Form elements ── */
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-weight:600;font-size:.88rem;margin-bottom:6px;color:var(--text)}
+.form-group input,.form-group select,.form-group textarea{width:100%;font-family:var(--font-body);font-size:.92rem;padding:11px 14px;border:1.5px solid var(--sand);border-radius:var(--radius-sm);background:var(--white);color:var(--text);transition:border .15s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--kraft)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}}
+
+/* ── Chips ── */
+.chip-grid{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:8px 16px;border-radius:30px;border:1.5px solid var(--sand);background:var(--white);font-size:.85rem;font-weight:500;cursor:pointer;transition:all .15s;user-select:none}
+.chip:hover{border-color:var(--kraft)}
+.chip.selected{border-color:var(--orange);background:var(--orange-light);color:var(--kraft-dark)}
+.chip svg{width:16px;height:16px}
+
+/* ── Cards ── */
+.card{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:box-shadow .15s}
+.card:hover{box-shadow:var(--shadow-hover)}
+
+/* ── Match Ring ── */
+.match-ring{position:relative;width:64px;height:64px;flex-shrink:0}
+.match-ring svg{transform:rotate(-90deg)}
+.match-ring .ring-bg{fill:none;stroke:var(--sand);stroke-width:6}
+.match-ring .ring-fg{fill:none;stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.match-ring .ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-weight:700;font-size:.82rem;color:var(--text)}
+
+/* ── Tags ── */
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:20px}
+.tag-green{background:var(--green-bg);color:var(--green)}
+.tag-amber{background:var(--amber-bg);color:var(--amber)}
+.tag-red{background:var(--red-bg);color:var(--red)}
+.tag-neutral{background:var(--sand);color:var(--text-light)}
+
+/* ── Stepper ── */
+.stepper{display:flex;align-items:center;gap:0;margin-bottom:32px}
+.stepper-step{display:flex;align-items:center;gap:8px}
+.stepper-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;border:2px solid var(--sand);color:var(--text-light);background:var(--white);transition:all .2s}
+.stepper-step.done .stepper-num{background:var(--green);border-color:var(--green);color:#fff}
+.stepper-step.current .stepper-num{background:var(--navy);border-color:var(--navy);color:#fff}
+.stepper-label{font-size:.82rem;font-weight:500;color:var(--text-light)}
+.stepper-step.current .stepper-label{color:var(--text);font-weight:600}
+.stepper-line{flex:1;height:2px;background:var(--sand);margin:0 12px}
+.stepper-line.done{background:var(--green)}
+@media(max-width:600px){.stepper-label{display:none}}
+
+/* ── Project Result Card ── */
+.result-card{display:flex;gap:20px;padding:20px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);transition:all .2s;cursor:pointer;margin-bottom:14px;align-items:flex-start}
+.result-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-1px)}
+.result-info{flex:1;min-width:0}
+.result-info h3{font-size:1.05rem;margin-bottom:4px}
+.result-info p{font-size:.85rem;color:var(--text-light);margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result-tags{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ── Detail Page ── */
+.detail-hero{padding:32px 0 20px}
+.detail-hero h1{font-size:1.8rem;margin-bottom:8px}
+.detail-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.detail-actions{display:flex;gap:10px;margin-bottom:32px}
+.detail-section{margin-bottom:32px}
+.detail-section h2{font-size:1.15rem;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--sand)}
+.mat-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sand)}
+.mat-row:last-child{border:none}
+.mat-status{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.mat-status.have{background:var(--green)}
+.mat-status.missing{background:var(--red)}
+.mat-status.optional{background:var(--amber)}
+.step-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--sand)}
+.step-item:last-child{border:none}
+.step-num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;flex-shrink:0}
+.safety-box{background:var(--amber-bg);border-radius:var(--radius-sm);padding:18px 20px;border-left:4px solid var(--amber)}
+.safety-box h3{font-size:.95rem;color:var(--amber);margin-bottom:8px}
+.safety-box ul{padding-left:18px;font-size:.9rem}
+.safety-box li{margin-bottom:4px}
+
+.video-wrap{position:relative;width:100%;max-width:720px;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000;box-shadow:var(--shadow)}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-link{display:inline-block;margin-top:10px;font-size:.85rem;color:var(--navy);text-decoration:underline;font-weight:600;text-decoration:none}
+/* ── Dashboard ── */
+.dash-tabs{display:flex;gap:4px;margin-bottom:24px;border-bottom:2px solid var(--sand);padding-bottom:0}
+.dash-tab{font-family:var(--font-body);font-size:.9rem;font-weight:600;color:var(--text-light);background:none;border:none;padding:10px 18px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .15s}
+.dash-tab.active{color:var(--navy);border-bottom-color:var(--orange)}
+.dash-empty{text-align:center;padding:60px 20px;color:var(--text-light);font-size:.95rem}
+
+/* ── Auth ── */
+.auth-wrap{max-width:400px;margin:60px auto;text-align:center}
+.auth-wrap h1{font-size:1.6rem;margin-bottom:6px}
+.auth-wrap p{color:var(--text-light);font-size:.92rem;margin-bottom:28px}
+.auth-toggle{margin-top:18px;font-size:.88rem;color:var(--text-light)}
+.auth-toggle a{color:var(--navy);text-decoration:underline;font-weight:600;cursor:pointer;text-decoration:none}
+
+/* ── Home Hero ── */
+.hero{text-align:center;padding:72px 20px 48px}
+.hero h1{font-size:2.4rem;max-width:600px;margin:0 auto 14px;color:var(--navy)}
+.hero p{font-size:1.1rem;color:var(--text-light);max-width:460px;margin:0 auto 32px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;text-align:left}
+.feat-card{padding:22px;border-radius:var(--radius);background:var(--white);box-shadow:var(--shadow)}
+.feat-card h3{font-size:.95rem;margin:10px 0 6px}
+.feat-card p{font-size:.84rem;color:var(--text-light)}
+.feat-icon{width:40px;height:40px;border-radius:10px;background:var(--orange-light);display:flex;align-items:center;justify-content:center;color:var(--orange)}
+@media(max-width:700px){.feat-grid{grid-template-columns:1fr}}
+
+/* ── Explore filters ── */
+.explore-bar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.explore-bar input,.explore-bar select{font-family:var(--font-body);font-size:.88rem;padding:9px 14px;border:1.5px solid var(--sand);border-radius:var(--radius-sm);background:var(--white)}
+.explore-bar input{flex:1;min-width:200px}
+
+/* ── Back button ── */
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:500;color:var(--text-light);background:none;border:none;cursor:pointer;padding:8px 0;margin-bottom:12px;font-family:var(--font-body)}
+.back-btn:hover{color:var(--text)}
+
+/* ── Project grid cards ── */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.pcard{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.pthumb{position:relative;aspect-ratio:16/9;overflow:hidden;display:flex;align-items:flex-end}
+.pthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.pcard:hover .pthumb img{transform:scale(1.06)}
+.pthumb-cat{position:relative;margin:10px;font-size:.72rem;font-weight:600;background:rgba(255,255,255,.92);color:var(--text);padding:3px 10px;border-radius:20px}
+.pscore{position:absolute;top:10px;right:10px;font-family:var(--font-heading);font-weight:700;font-size:.85rem;color:#fff;padding:5px 11px;border-radius:20px}
+.pbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pbody h3{font-size:1rem}
+.pbody p{font-size:.84rem;color:var(--text-light);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bd{margin-top:6px;padding-top:12px;border-top:1px dashed var(--sand);display:grid;gap:6px}
+.bd-row{display:grid;grid-template-columns:96px 1fr 40px;white-space:nowrap;align-items:center;gap:8px;font-size:.74rem;color:var(--text-light)}
+.bd-bar{height:6px;background:var(--sand);border-radius:6px;overflow:hidden}
+.bd-bar span{display:block;height:100%;border-radius:6px}
+.bd-row b{text-align:right;color:var(--text);font-weight:600}
+.bd-title{font-size:.72rem;font-weight:600;color:var(--text-light);text-transform:none}
+
+/* ── Home sections ── */
+.home-sec{margin-top:56px}
+.home-sec h2{font-size:1.35rem;margin-bottom:6px}
+.home-sec .sub{color:var(--text-light);font-size:.92rem;margin-bottom:18px}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cat-tile{border:none;border-radius:var(--radius);padding:18px 16px;text-align:left;cursor:pointer;font-family:var(--font-body);color:#fff;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.cat-tile:hover{transform:translateY(-2px)}
+.cat-tile strong{font-family:var(--font-heading);font-size:1.02rem}
+.cat-tile span{font-size:.78rem;opacity:.9}
+@media(max-width:700px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+.how-num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+
+/* ── Step progress ── */
+.prog-wrap{margin-bottom:10px}
+.prog-label{display:flex;justify-content:space-between;font-size:.85rem;color:var(--text-light);margin-bottom:6px}
+.prog-bar{height:10px;background:var(--sand);border-radius:10px;overflow:hidden}
+.prog-bar span{display:block;height:100%;background:var(--green);border-radius:10px;transition:width .3s}
+.step-item{cursor:pointer;align-items:flex-start}
+.step-check{width:24px;height:24px;border-radius:6px;border:2px solid var(--kraft);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:3px;transition:all .15s}
+.step-item.done .step-check{background:var(--green);border-color:var(--green)}
+.step-item.done .step-text{text-decoration:line-through;color:var(--text-light)}
+
+/* ── Dashboard stats & badges ── */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.stat{background:var(--white);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:var(--font-heading);font-size:1.6rem;color:var(--navy);line-height:1.1}
+.stat span{font-size:.8rem;color:var(--text-light)}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:32px}
+.badge{display:flex;gap:12px;align-items:center;background:var(--white);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.badge-ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--orange-light);color:var(--orange)}
+.badge h4{font-size:.88rem}
+.badge p{font-size:.74rem;color:var(--text-light);line-height:1.35}
+.badge.locked{opacity:.5}
+.badge.locked .badge-ic{background:var(--sand);color:var(--text-light)}
+.sec-h{font-size:1.1rem;margin-bottom:12px}
+
+.auth-note{background:var(--orange-light);color:var(--kraft-dark);font-size:.88rem;font-weight:500;padding:10px 14px;border-radius:var(--radius-sm);margin-bottom:16px}
+.nav-login{background:none;border:none;font-family:var(--font-body);font-size:.9rem;font-weight:600;color:var(--navy);cursor:pointer;padding:8px 10px}
+/* ── Auth split ── */
+.auth-split{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
+.auth-side{background:var(--navy);color:#FFF4E3;padding:48px 56px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.auth-brand{display:flex;align-items:center;gap:10px;font-family:var(--font-heading);font-weight:700;font-size:1.2rem}
+.auth-head{font-size:2rem;line-height:1.2;max-width:460px;color:#fff}
+.auth-points{list-style:none;counter-reset:pt;display:grid;gap:16px;max-width:460px}
+.auth-points li{counter-increment:pt;position:relative;padding-left:44px;font-size:.95rem;color:#c9d1e3}
+.auth-points li b{color:#fff;font-weight:600}
+.auth-points li::before{content:counter(pt);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--orange);color:var(--navy);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.auth-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px}
+.auth-tile{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#8b6240;display:flex;align-items:flex-end}
+.auth-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.auth-tile span{position:relative;margin:8px;font-size:.72rem;font-weight:600;background:rgba(255,255,255,.92);color:var(--text);padding:3px 9px;border-radius:20px}
+.auth-facts{display:flex;gap:22px;font-size:.85rem;color:#c9d1e3;margin-top:auto}
+.auth-facts b{font-family:var(--font-heading);font-size:1.25rem;color:#fff;margin-right:4px}
+.auth-main{display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.auth-main .auth-wrap{margin:0;width:100%;max-width:400px;text-align:left}
+@media(max-width:860px){.auth-split{grid-template-columns:1fr}.auth-side{padding:28px 22px;gap:18px}.auth-head{font-size:1.4rem}.auth-tiles,.auth-facts{display:none}}
+
+/* ── Admin portal ── */
+.admin-layout{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:start}
+.admin-side{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;position:sticky;top:80px;display:grid;gap:4px}
+.admin-side h3{font-size:.8rem;color:var(--text-light);padding:6px 10px 8px}
+.admin-side button{background:none;border:none;text-align:left;font-family:var(--font-body);font-size:.9rem;font-weight:500;color:var(--text);padding:10px 12px;border-radius:var(--radius-sm);cursor:pointer}
+.admin-side button:hover{background:var(--sand)}
+.admin-side button.active{background:var(--navy);color:#fff;font-weight:600}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.admin-head h2{font-size:1.35rem}
+.tbl{width:100%;border-collapse:collapse;background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:.86rem}
+.tbl th{text-align:left;background:var(--navy);color:#fff;padding:10px 12px;font-weight:600;font-size:.8rem}
+.tbl td{padding:10px 12px;border-top:1px solid var(--sand);vertical-align:middle}
+.tbl-wrap{overflow-x:auto}
+.act{background:none;border:1px solid var(--sand);border-radius:6px;padding:5px 10px;font-size:.78rem;cursor:pointer;font-family:var(--font-body);margin-right:4px}
+.act:hover{border-color:var(--kraft)}
+.act.del{color:var(--red)}
+.act.del:hover{border-color:var(--red);background:var(--red-bg)}
+.chart-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+.chart-card h3{font-size:.98rem;margin-bottom:14px}
+.hbar{display:grid;grid-template-columns:150px 1fr 36px;gap:10px;align-items:center;font-size:.82rem;margin-bottom:8px}
+.hbar-track{height:12px;background:var(--sand);border-radius:6px;overflow:hidden}
+.hbar-track span{display:block;height:100%;border-radius:6px}
+.hbar b{text-align:right}
+.hbar-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.pick-grid{display:flex;flex-wrap:wrap;gap:6px;max-height:170px;overflow-y:auto;padding:10px;border:1.5px solid var(--sand);border-radius:var(--radius-sm);background:var(--white)}
+.pick-grid label{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;padding:4px 10px;border:1px solid var(--sand);border-radius:20px;cursor:pointer;font-weight:500;margin:0}
+.pick-grid input{width:auto;margin:0}
+.form-err{color:var(--red);font-size:.85rem;margin-top:10px;font-weight:500}
+@media(max-width:860px){.admin-layout{grid-template-columns:1fr}.admin-side{position:static;grid-template-columns:repeat(3,1fr)}.admin-side h3{display:none}.chart-grid{grid-template-columns:1fr}}
+
+/* ── Project detail v2 ── */
+.crumbs{font-size:.84rem;color:var(--text-light);margin:18px 0 14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.crumbs button{background:none;border:none;font:inherit;color:var(--navy);cursor:pointer;padding:0;text-decoration:underline}
+.pd-hero{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;background:var(--white);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:28px}
+.pd-media .video-wrap{max-width:none}
+.pd-media .no-video{aspect-ratio:16/9;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-heading);font-size:1.3rem}
+.pd-info{display:flex;flex-direction:column;gap:14px}
+.pd-cat{align-self:flex-start;font-size:.75rem;font-weight:600;color:#fff;padding:4px 12px;border-radius:20px}
+.pd-info h1{font-size:1.75rem}
+.pd-info p.desc{color:var(--text-light);font-size:.95rem}
+.pd-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pd-fact{background:var(--cream);border-radius:10px;padding:10px 12px}
+.pd-fact span{display:block;font-size:.72rem;color:var(--text-light)}
+.pd-fact b{font-family:var(--font-heading);font-size:1.02rem;color:var(--navy)}
+.pd-actions{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+.btn-fav{background:var(--white);border:2px solid var(--sand);color:var(--navy)}
+.btn-fav.on{border-color:var(--red);color:var(--red);background:var(--red-bg)}
+.btn-done{background:var(--green);color:#fff}
+.btn-done[disabled]{opacity:.85;cursor:default}
+.pd-body{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+.pd-body h2{font-size:1.2rem;margin-bottom:14px}
+.safety-strip{display:flex;gap:12px;background:var(--amber-bg);border:1px solid #f0d8a0;border-radius:var(--radius);padding:14px 16px;margin-bottom:26px}
+.safety-strip b{display:block;color:var(--navy);margin-bottom:4px;font-size:.92rem}
+.safety-strip ul{padding-left:18px;font-size:.86rem;color:var(--text)}
+.safety-ic{width:30px;height:30px;border-radius:50%;background:var(--amber);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+#stepsBox .step-item{background:var(--white);border:1.5px solid var(--sand);border-radius:var(--radius);padding:16px;margin-bottom:10px;gap:14px;transition:border-color .15s,background .15s}
+#stepsBox .step-item:hover{border-color:var(--orange)}
+#stepsBox .step-item.done{background:var(--green-bg);border-color:#bcd8b2}
+#stepsBox .step-num{width:auto;height:auto;background:none;color:var(--text-light);font-size:.72rem;font-weight:600;display:block}
+#stepsBox .step-text{font-size:.95rem;line-height:1.55}
+.need-card{background:var(--white);border-radius:16px;box-shadow:var(--shadow);padding:20px;position:sticky;top:80px}
+.need-card h3{font-size:1.02rem;margin-bottom:4px}
+.need-card .hint{font-size:.78rem;color:var(--text-light);margin-bottom:12px}
+.need-group{margin-bottom:16px}
+.need-group h4{font-size:.75rem;color:var(--text-light);font-weight:600;margin-bottom:6px;letter-spacing:.02em}
+.need-row{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:8px;cursor:pointer;font-size:.9rem}
+.need-row:hover{background:var(--cream)}
+.need-row input{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
+.need-row .nm{flex:1}
+.need-row.have .nm{color:var(--text-light)}
+.need-row small{font-size:.72rem;font-weight:600}
+.need-sum{border-top:2px dashed var(--sand);padding-top:14px;font-size:.88rem}
+.need-sum .big{font-family:var(--font-heading);font-size:1.25rem;color:var(--navy)}
+.need-sum .ok{color:var(--green);font-weight:600}
+@media(max-width:900px){.pd-hero,.pd-body{grid-template-columns:1fr}.need-card{position:static}}
+
+/* ── Home v2 ── */
+#page-home{padding:0}
+.btn-lg{padding:14px 26px;font-size:1rem}
+.btn-ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn-ghost:hover{background:var(--navy);color:#fff}
+.link-btn{background:none;border:none;font-family:var(--font-body);font-weight:600;color:var(--navy);cursor:pointer;font-size:.9rem;text-decoration:underline}
+.h-hero{padding:56px 0 64px}
+.h-hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+.h-kicker{font-weight:600;color:var(--orange);font-size:.92rem;margin-bottom:12px}
+.h-title{font-size:2.7rem;line-height:1.12;margin-bottom:18px}
+.h-title span{display:block;color:var(--orange)}
+.h-lead{font-size:1.08rem;color:var(--text-light);max-width:520px;margin-bottom:26px}
+.h-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.h-proof{list-style:none;display:flex;gap:22px;flex-wrap:wrap;font-size:.88rem;color:var(--text-light)}
+.h-proof b{font-family:var(--font-heading);color:var(--navy);font-size:1.15rem;margin-right:4px}
+.h-visual{background:var(--navy);border-radius:20px;padding:26px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.h-chip-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.h-chip-row span{background:var(--orange);color:var(--navy);font-weight:600;font-size:.82rem;padding:7px 14px;border-radius:30px}
+.h-arrow{color:var(--orange);font-size:1.4rem;line-height:1}
+.h-match{width:100%;max-width:340px}
+.h-match .pcard{cursor:pointer}
+.h-how{background:var(--white);border-top:1px solid var(--sand);border-bottom:1px solid var(--sand);padding:52px 0}
+.h-how h2{font-size:1.6rem;margin-bottom:24px}
+.h-steps{list-style:none;counter-reset:hs;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.h-steps li{counter-increment:hs;position:relative;padding-top:52px}
+.h-steps li::before{content:counter(hs);position:absolute;top:0;left:0;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.h-steps li:not(:last-child)::after{content:"";position:absolute;top:19px;left:48px;right:-8px;height:2px;background:var(--sand)}
+.h-steps b{display:block;font-family:var(--font-heading);color:var(--navy);font-size:1.02rem;margin-bottom:4px}
+.h-steps span{font-size:.88rem;color:var(--text-light)}
+.h-sec{padding-top:52px}
+.h-sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.h-sec-head h2{font-size:1.6rem}
+.cat-tile{position:relative;overflow:hidden;min-height:120px;justify-content:flex-end}
+.cat-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;transition:opacity .2s,transform .3s}
+.cat-tile:hover img{opacity:.4;transform:scale(1.05)}
+.cat-tile strong,.cat-tile span{position:relative}
+.h-cta{background:var(--navy);margin-top:64px;padding:48px 0}
+.h-cta-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.h-cta h2{color:#fff;font-size:1.6rem;max-width:560px}
+.h-foot{background:#18213a;color:#aeb6c9;font-size:.84rem;padding:18px 0}
+@media(max-width:900px){.h-hero-grid{grid-template-columns:1fr;gap:32px}.h-title{font-size:2rem}.h-steps{grid-template-columns:1fr 1fr}.h-steps li::after{display:none}}
+@media(max-width:520px){.h-steps{grid-template-columns:1fr}}
+
+/* ── Website home ── */
+.w-hero{background:var(--navy);color:#fff;padding:64px 0 72px;overflow:hidden}
+.w-hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.w-hero h1{color:#fff;font-size:2.8rem;line-height:1.1;margin-bottom:18px}
+.w-hero p{color:#c9d1e3;font-size:1.08rem;max-width:520px;margin-bottom:28px}
+.w-search{display:flex;background:#fff;border-radius:14px;padding:6px;max-width:520px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.w-search input{flex:1;border:none;font-family:var(--font-body);font-size:1rem;padding:12px 14px;color:var(--navy);background:transparent;min-width:0}
+.w-search input:focus{outline:none}
+.w-search:focus-within{box-shadow:0 0 0 3px var(--orange)}
+.w-hero-links{margin-top:14px;color:#c9d1e3;font-size:.92rem}
+.w-link{background:none;border:none;color:var(--orange);font-family:var(--font-body);font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:underline}
+.w-collage{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;transform:rotate(-4deg)}
+.w-collage div{aspect-ratio:4/5;border-radius:14px;background:#2c3a5c center/cover no-repeat}
+.w-collage div:nth-child(3n+2){transform:translateY(28px)}
+.w-stats{background:var(--orange)}
+.w-stats .container{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-top:22px;padding-bottom:22px;text-align:center}
+.w-stats b{display:block;font-family:var(--font-heading);font-size:1.8rem;color:var(--navy);line-height:1.1}
+.w-stats span{font-size:.86rem;color:var(--navy);font-weight:500}
+.w-sec{padding-top:64px}
+.w-sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.w-sec-head h2,.w-feature h2,.w-center{font-size:1.75rem}
+.w-sec-head p{color:var(--text-light);margin-top:4px}
+.w-center{text-align:center;margin-bottom:22px}
+.w-band{background:var(--white);margin-top:64px;padding:56px 0;border-top:1px solid var(--sand);border-bottom:1px solid var(--sand)}
+.w-feature{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:56px}
+.w-feature.rev .w-feature-img{order:2}
+.w-feature p{color:var(--text-light);margin:12px 0 20px;max-width:460px}
+.w-feature-img{aspect-ratio:4/3;border-radius:18px;background:var(--sand) center/cover no-repeat;box-shadow:var(--shadow)}
+.w-tag{display:inline-block;background:var(--orange-light);color:var(--navy);font-weight:600;font-size:.78rem;padding:5px 12px;border-radius:20px;margin-bottom:12px}
+.w-faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
+.w-faq details{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 20px}
+.w-faq summary{font-weight:600;color:var(--navy);cursor:pointer}
+.w-faq p{color:var(--text-light);margin-top:10px;font-size:.93rem}
+.w-foot{background:#18213a;color:#aeb6c9;font-size:.88rem;padding:48px 0 0}
+.w-foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.w-foot h4{color:#fff;font-size:.95rem;margin-bottom:12px}
+.w-foot button{display:block;background:none;border:none;color:#aeb6c9;font-family:var(--font-body);font-size:.88rem;padding:4px 0;cursor:pointer;text-align:left}
+.w-foot button:hover{color:#fff}
+.w-foot-brand{display:flex;align-items:center;gap:8px;color:#fff;font-family:var(--font-heading);font-weight:700;font-size:1.1rem;margin-bottom:10px}
+.w-foot-base{border-top:1px solid #2c3a5c;margin-top:36px;padding-top:16px;padding-bottom:18px;font-size:.8rem}
+@media(max-width:900px){.w-hero-grid,.w-feature{grid-template-columns:1fr}.w-feature.rev .w-feature-img{order:0}.w-hero h1{font-size:2rem}.w-collage{display:none}.w-stats .container{grid-template-columns:1fr 1fr}.w-foot-grid{grid-template-columns:1fr 1fr}}
+
+/* ── Type-led hero ── */
+.t-hero{padding:64px 0 56px}
+.t-title{font-size:clamp(2.2rem,5.6vw,4.6rem);line-height:1.08;letter-spacing:-.02em;max-width:1050px}
+.t-title em{font-style:italic;color:var(--orange);font-family:Georgia,'Times New Roman',serif;font-weight:400}
+.pill-empty{background:var(--orange)!important}
+.pill{display:inline-block;width:1.55em;height:.95em;border-radius:999px;background:var(--sand) center/cover no-repeat;vertical-align:-.08em;margin:0 .04em;border:3px solid var(--white);box-shadow:0 4px 14px rgba(31,42,68,.18);transition:width .3s}
+.t-title:hover .pill{width:1.9em}
+.t-picker{margin-top:40px;background:var(--white);border-radius:20px;box-shadow:var(--shadow);padding:24px 26px;max-width:960px}
+.t-picker-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.t-picker-head p{font-size:.98rem;color:var(--text-light)}
+.t-picker-head b{color:var(--navy)}
+.t-live{font-weight:600;color:var(--navy)!important}
+.t-live span{background:var(--orange);color:var(--navy);padding:2px 10px;border-radius:20px;margin-right:4px}
+.t-chips{display:flex;flex-wrap:wrap;gap:8px}
+.t-chips button{font-family:var(--font-body);font-size:.92rem;font-weight:500;padding:9px 16px;border-radius:30px;border:1.5px solid var(--sand);background:var(--cream);color:var(--navy);cursor:pointer;transition:all .15s}
+.t-chips button:hover{border-color:var(--navy)}
+.t-chips button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.t-picker-foot{display:flex;gap:14px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.t-search{display:flex;flex:1;min-width:240px;border:1.5px solid var(--sand);border-radius:12px;overflow:hidden;background:var(--cream)}
+.t-search:focus-within{border-color:var(--navy)}
+.t-search input{flex:1;border:none;background:transparent;padding:12px 14px;font-family:var(--font-body);font-size:.95rem;color:var(--navy);min-width:0}
+.t-search input:focus{outline:none}
+.t-search button{border:none;background:none;font-size:1.2rem;padding:0 16px;color:var(--navy);cursor:pointer}
+.t-marquee{background:var(--navy);overflow:hidden;padding:16px 0;white-space:nowrap}
+.t-track{display:inline-flex;gap:28px;animation:mq 60s linear infinite;font-family:var(--font-heading);font-size:1.35rem;color:#fff}
+.t-track span::after{content:"✦";color:var(--orange);margin-left:28px}
+.t-marquee:hover .t-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.t-track{animation:none}.pill{transition:none}}
+@media(max-width:600px){.t-picker{padding:18px}.pill{border-width:2px}}
+
+/* ── Crossing bands ── */
+.x-bands{position:relative;height:190px;overflow:hidden;margin:8px 0 0}
+.x-band{position:absolute;left:-10%;width:120%;top:50%;padding:16px 0;white-space:nowrap;overflow:hidden;box-shadow:0 10px 30px rgba(31,42,68,.18)}
+.x-a{background:var(--navy);transform:translateY(-50%) rotate(-4deg);z-index:2}
+.x-b{background:var(--orange);transform:translateY(-50%) rotate(4deg);z-index:1}
+.x-track{display:inline-flex;gap:26px;font-family:var(--font-heading);font-weight:700;font-size:1.35rem;animation:mq 60s linear infinite}
+.x-a .x-track{color:#fff}
+.x-b .x-track{color:var(--navy)}
+.x-track span::after{content:"✦";margin-left:26px}
+.x-a .x-track span::after{color:var(--orange)}
+.x-b .x-track span::after{color:#fff}
+.x-track.rev{animation-name:mqr;animation-duration:45s}
+.x-bands:hover .x-track{animation-play-state:paused}
+@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.x-track{animation:none}}
+@media(max-width:600px){.x-bands{height:140px}.x-track{font-size:1.05rem}}
+
+/* ── Page end ── */
+.e-faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;padding-top:80px;align-items:start}
+.e-faq-left{position:sticky;top:90px}
+.e-faq-left h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:14px}
+.e-faq-left p{color:var(--text-light);margin-bottom:20px}
+.e-faq-list details{border-bottom:2px solid var(--sand);padding:20px 0}
+.e-faq-list details:first-child{border-top:2px solid var(--sand)}
+.e-faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-family:var(--font-heading);font-weight:700;font-size:1.15rem;color:var(--navy)}
+.e-faq-list summary::-webkit-details-marker{display:none}
+.e-faq-list summary::after{content:"+";flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--orange);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:1.3rem;line-height:1;transition:transform .2s}
+.e-faq-list details[open] summary::after{transform:rotate(45deg);background:var(--navy);color:#fff}
+.e-faq-list p{color:var(--text-light);margin-top:12px;max-width:560px}
+.e-cta{padding:96px 0 88px}
+.e-cta-title{font-size:clamp(2.2rem,5.4vw,4.4rem);line-height:1.08;letter-spacing:-.02em;max-width:1000px}
+.e-cta-row{display:flex;align-items:center;gap:18px;margin-top:30px;flex-wrap:wrap}
+.e-cta-link{background:none;border:none;font-family:var(--font-body);font-size:1rem;font-weight:600;color:var(--navy);cursor:pointer;text-decoration:underline}
+.e-foot{background:var(--navy);color:#aeb6c9;padding:64px 0 0;overflow:hidden;border-radius:28px 28px 0 0}
+.e-foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+.e-foot-about p{max-width:300px;font-size:.92rem}
+.e-foot h4{color:#fff;font-size:.95rem;margin-bottom:12px}
+.e-foot button{display:block;background:none;border:none;color:#aeb6c9;font-family:var(--font-body);font-size:.92rem;padding:5px 0;cursor:pointer;text-align:left}
+.e-foot button:hover{color:var(--orange)}
+.e-wordmark{font-family:var(--font-heading);font-weight:700;font-size:clamp(3.5rem,13vw,11rem);line-height:.9;letter-spacing:-.04em;color:var(--orange);margin-top:56px;white-space:nowrap}
+.e-base{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #34436b;padding:18px 0 22px;margin-top:10px;font-size:.82rem}
+.e-base button{display:inline;color:#fff;font-weight:600}
+@media(max-width:900px){.e-faq{grid-template-columns:1fr;gap:24px}.e-faq-left{position:static}.e-foot-grid{grid-template-columns:1fr 1fr}}
+
+/* ── Gallery strip ── */
+.g-strip{padding:20px 0 8px}
+.g-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font-weight:600;color:var(--text-light);font-size:.92rem}
+.g-row{overflow:hidden;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.g-track{display:inline-flex;gap:14px;animation:mq 80s linear infinite;width:max-content}
+.g-track.rev{animation-name:mqr;animation-duration:90s}
+.g-row:hover .g-track{animation-play-state:paused}
+.g-card{position:relative;width:250px;aspect-ratio:16/10;border-radius:16px;border:none;background:var(--sand) center/cover no-repeat;cursor:pointer;overflow:hidden;flex-shrink:0;padding:0;text-align:left;transition:transform .25s}
+.g-card::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(31,42,68,.85))}
+.g-card:hover{transform:translateY(-4px)}
+.g-card span{position:absolute;left:14px;right:14px;bottom:12px;color:#fff;font-family:var(--font-body)}
+.g-card b{display:block;font-family:var(--font-heading);font-size:1rem;line-height:1.2}
+.g-card small{font-size:.76rem;opacity:.85}
+@media(prefers-reduced-motion:reduce){.g-track{animation:none}.g-row{overflow-x:auto}}
+@media(max-width:600px){.g-card{width:190px}}
+
+/* ── Popular bento ── */
+.b-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.b-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.02em}
+.b-tabs{display:flex;gap:4px;background:var(--white);border-radius:999px;padding:4px;box-shadow:var(--shadow);overflow-x:auto;scrollbar-width:none}
+.b-tabs button{border:none;background:none;font-family:var(--font-body);font-size:.88rem;font-weight:500;color:var(--navy);padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.b-tabs button[aria-selected="true"]{background:var(--orange);font-weight:600}
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;min-height:520px}
+.b-big{grid-row:span 2;position:relative;border-radius:22px;background:var(--navy) center/cover no-repeat;overflow:hidden;cursor:pointer;display:flex;align-items:flex-end}
+.b-big::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,42,68,0) 25%,rgba(31,42,68,.92) 78%);transition:opacity .3s}
+.b-big-body{position:relative;padding:28px;color:#fff}
+.b-big h3{color:#fff;font-size:1.9rem;line-height:1.1;margin:10px 0 8px}
+.b-big p{color:#d5dbe8;font-size:.95rem;max-width:420px}
+.b-cat{display:inline-block;background:var(--orange);color:var(--navy);font-weight:600;font-size:.75rem;padding:4px 12px;border-radius:20px}
+.b-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.b-meta span{font-size:.76rem;font-weight:600;background:rgba(255,255,255,.16);color:#fff;padding:4px 10px;border-radius:20px}
+.b-meta.dark span{background:var(--cream);color:var(--navy)}
+.b-open{display:inline-block;margin-top:16px;font-weight:700;color:var(--orange)}
+.b-big:hover .b-open{text-decoration:underline}
+.b-small{background:var(--white);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.b-small:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.b-img{flex:1;min-height:120px;background:var(--sand) center/cover no-repeat;position:relative}
+.b-num{position:absolute;top:10px;left:10px;background:var(--navy);color:#fff;font-family:var(--font-heading);font-weight:700;font-size:.8rem;padding:4px 9px;border-radius:10px}
+.b-small-body{padding:14px 16px 16px}
+.b-small h4{font-family:var(--font-heading);font-size:1rem;color:var(--navy)}
+.b-small .b-meta{margin-top:8px}
+.b-foot{text-align:right;margin-top:14px}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}.b-big{grid-column:span 2;grid-row:auto;min-height:380px}}
+@media(max-width:520px){.bento{grid-template-columns:1fr}.b-big{grid-column:auto}}
+
+/* ── Scroll tilt strips ── */
+.tilt-zone{position:relative;height:200px;overflow:hidden;margin-top:56px}
+.tilt-strip{position:absolute;top:50%;left:50%;width:130%;padding:18px 0;white-space:nowrap;overflow:hidden;will-change:transform;box-shadow:0 12px 30px rgba(31,42,68,.2);transform:translate(-50%,-50%)}
+.t1{background:var(--navy);z-index:2;top:38%;transform:translate(-50%,-50%) rotate(-2deg)}
+.t2{background:var(--orange);z-index:1;top:64%;transform:translate(-50%,-50%) rotate(1deg)}
+.tilt-inner{display:inline-flex;gap:30px;font-family:var(--font-heading);font-weight:700;font-size:clamp(1.3rem,2.6vw,2rem);letter-spacing:-.01em}
+.t1 .tilt-inner{color:#fff;animation:mq 70s linear infinite}
+.t2 .tilt-inner{color:var(--navy);animation:mqr 60s linear infinite}
+.tilt-inner span::after{content:"●";font-size:.5em;vertical-align:middle;margin-left:30px}
+.t1 .tilt-inner span::after{color:var(--orange)}
+.t2 .tilt-inner span::after{color:#fff}
+@media(prefers-reduced-motion:reduce){.tilt-inner{animation:none!important}}
+@media(max-width:600px){.tilt-zone{height:160px}}
+
+/* ── Wizard v2 ── */
+.wz-wrap{padding-top:8px}
+.wz-head h1{font-size:clamp(2rem,4.4vw,3.2rem);letter-spacing:-.02em}
+.wz-head p{color:var(--text-light);font-size:1.05rem;margin:6px 0 22px}
+.wz-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:24px}
+.wz-steps button{width:100%;display:flex;align-items:center;gap:10px;background:var(--white);border:2px solid transparent;border-radius:14px;padding:12px 14px;font-family:var(--font-body);cursor:pointer;text-align:left;color:var(--text-light);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.wz-steps b{width:28px;height:28px;border-radius:50%;background:var(--sand);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.wz-steps span{font-size:.88rem;font-weight:500}
+.wz-steps .current button{border-color:var(--navy);color:var(--navy)}
+.wz-steps .current b{background:var(--navy);color:#fff}
+.wz-steps .done button{color:var(--navy)}
+.wz-steps .done b{background:var(--green);color:#fff}
+.wz-steps .done b::before{content:"✓"}
+.wz-steps .done b{font-size:0}.wz-steps .done b::before{font-size:.85rem}
+.wz-grid{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+.wz-grid.full{grid-template-columns:1fr}
+.wz-card{background:var(--white);border-radius:20px;box-shadow:var(--shadow);padding:24px 26px}
+.wz-card h2{font-size:1.3rem}
+.wz-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.wz-card-head p{color:var(--text-light);font-size:.92rem;margin-top:2px}
+.wz-tools{display:flex;gap:8px;align-items:center}
+.wz-filter{font-family:var(--font-body);font-size:.88rem;padding:9px 14px;border:1.5px solid var(--sand);border-radius:999px;background:var(--cream);color:var(--navy);min-width:0}
+.wz-filter:focus{outline:none;border-color:var(--navy)}
+.wz-mini{background:none;border:none;font-family:var(--font-body);font-weight:600;font-size:.85rem;color:var(--navy);cursor:pointer;text-decoration:underline}
+.wz-group{margin-bottom:16px}
+.wz-group h3{font-size:.78rem;font-weight:600;color:var(--text-light);font-family:var(--font-body);margin-bottom:8px}
+.wz-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wz-chip{font-family:var(--font-body);font-size:.9rem;font-weight:500;padding:9px 15px;border-radius:999px;border:1.5px solid var(--sand);background:var(--cream);color:var(--navy);cursor:pointer;transition:all .12s}
+.wz-chip:hover{border-color:var(--navy)}
+.wz-chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.wz-chip[aria-pressed="true"]::before{content:"✓ ";color:var(--orange)}
+.wz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+.wz-sub{margin-top:26px;margin-bottom:12px}
+.wz-sub small{font-family:var(--font-body);font-weight:400;font-size:.82rem;color:var(--text-light);margin-left:6px}
+.wz-card>h2:first-child{margin-bottom:12px}
+.wz-seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wz-seg3 button{background:var(--cream);border:2px solid var(--sand);border-radius:14px;padding:14px;text-align:left;cursor:pointer;font-family:var(--font-body);color:var(--navy)}
+.wz-seg3 b{display:block;font-family:var(--font-heading);font-size:1.05rem}
+.wz-seg3 span{font-size:.8rem;color:var(--text-light)}
+.wz-seg3 button[aria-pressed="true"]{border-color:var(--navy);background:var(--white);box-shadow:0 0 0 3px var(--orange-light)}
+.wz-pills{display:flex;flex-wrap:wrap;gap:8px}
+.wz-pills button{font-family:var(--font-body);font-size:.9rem;font-weight:500;padding:9px 16px;border-radius:999px;border:1.5px solid var(--sand);background:var(--cream);color:var(--navy);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.wz-pills button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.wz-pills button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);font-weight:600}
+.wz-kit{background:var(--navy);color:#c9d1e3;border-radius:20px;padding:22px;position:sticky;top:96px}
+.wz-kit h3{color:#fff;font-size:1.2rem;margin-bottom:14px}
+.kit-sec{border-top:1px solid #34436b;padding:12px 0}
+.kit-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.kit-row b{color:#fff;font-size:.88rem}
+.kit-row button{background:none;border:none;color:var(--orange);font-family:var(--font-body);font-size:.8rem;font-weight:600;cursor:pointer}
+.kit-pills{display:flex;flex-wrap:wrap;gap:5px}
+.kit-pills span{background:#2c3a5c;color:#fff;font-size:.74rem;padding:4px 9px;border-radius:999px}
+.kit-empty{font-size:.8rem;opacity:.7}
+.kit-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kit-facts span{display:block;font-size:.7rem;opacity:.75}
+.kit-facts b{color:#fff;font-size:.85rem}
+.kit-reach{background:var(--orange);color:var(--navy);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-top:6px}
+.kit-reach b{font-family:var(--font-heading);font-size:1.8rem;line-height:1}
+.kit-reach span{font-size:.82rem;font-weight:600}
+.kit-best{display:block;width:100%;text-align:left;margin-top:10px;background:#2c3a5c;border:none;border-radius:12px;padding:12px 14px;cursor:pointer;font-family:var(--font-body)}
+.kit-best span{display:block;font-size:.72rem;color:var(--orange);font-weight:600}
+.kit-best b{color:#fff;font-size:.92rem}
+.wz-res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.wz-res-head h2{font-size:1.6rem}
+@media(max-width:900px){.wz-grid{grid-template-columns:1fr}.wz-kit{position:static;order:-1}.wz-steps{grid-template-columns:repeat(4,1fr)}.wz-steps span{display:none}.wz-steps button{justify-content:center}.wz-seg3{grid-template-columns:1fr}}
+
+/* ── Wizard fixes ── */
+.wz-nav{position:sticky;bottom:14px;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 10px 30px rgba(31,42,68,.16);margin-top:16px}
+.wz-nav .btn{border-radius:999px}
+.wz-nav .btn-lg{padding:12px 22px}
+.wz-nav-info{font-size:.86rem;color:var(--text-light);flex:1;text-align:center}
+.wz-nav-info b{color:var(--navy)}
+.wz-nav-info b.hl{background:var(--orange);padding:1px 8px;border-radius:999px}
+.wz-nav:has(.btn-ghost){padding-left:8px}
+.bd-fold summary{cursor:pointer;font-size:.8rem;font-weight:600;color:var(--navy);list-style:none;padding:2px 0}
+.bd-fold summary::-webkit-details-marker{display:none}
+.bd-fold summary::after{content:" ▾";color:var(--orange)}
+.bd-fold[open] summary{margin-bottom:8px}
+.bd-fold[open] summary::after{content:" ▴"}
+.bd-row small{color:var(--text-light);font-size:.7rem}
+.res-more{text-align:center;margin-top:22px}
+.nav-links button.active{transition:none}
+.wz-seg3 button[aria-pressed="true"]{box-shadow:none;background:var(--navy);border-color:var(--navy);color:#fff}
+.wz-seg3 button[aria-pressed="true"] span{color:#c9d1e3}
+@media(max-width:900px){.wz-kit{display:none!important}.wz-nav-info{font-size:.78rem}}
+@media(max-width:600px){.wz-nav{border-radius:18px;flex-wrap:wrap;padding:10px}.wz-nav-info{order:-1;width:100%;flex:none}.wz-nav .btn-lg{flex:1;padding:11px 14px;font-size:.92rem}.wz-card{padding:18px}.wz-card-head .wz-tools{width:100%}.wz-filter{flex:1}
+.navbar .container{padding:10px}.nav-links button{padding:7px 11px;font-size:.84rem}.nav-brand{font-size:1rem}}
+
+/* ── Explore v2 ── */
+.ex-wrap{padding-top:8px}
+.ex-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.ex-head h1{font-size:clamp(2rem,4.4vw,3.2rem);letter-spacing:-.02em}
+.ex-head p{color:var(--text-light);margin-top:4px}
+.ex-search{display:flex;align-items:center;gap:10px;background:var(--white);border:1.5px solid var(--sand);border-radius:999px;padding:0 18px;width:min(440px,100%);box-shadow:var(--shadow);color:var(--text-light)}
+.ex-search:focus-within{border-color:var(--navy);color:var(--navy)}
+.ex-search input{flex:1;border:none;background:transparent;padding:14px 0;font-family:var(--font-body);font-size:.95rem;color:var(--navy);min-width:0}
+.ex-search input:focus{outline:none}
+.ex-cats{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.ex-cats::-webkit-scrollbar{display:none}
+.ex-cats button{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;font-family:var(--font-body);font-size:.9rem;font-weight:500;padding:10px 16px;border-radius:999px;border:1.5px solid var(--sand);background:var(--white);color:var(--navy);cursor:pointer;white-space:nowrap}
+.ex-cats button i{width:10px;height:10px;border-radius:50%}
+.ex-cats button small{font-size:.75rem;color:var(--text-light);font-weight:600}
+.ex-cats button.dim{opacity:.45}
+.ex-cats button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.ex-cats button[aria-pressed="true"] small{color:var(--orange)}
+.ex-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--white);border-radius:18px;box-shadow:var(--shadow);padding:10px 12px;margin:8px 0 12px}
+.ex-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ex-seg{display:flex;background:var(--cream);border-radius:999px;padding:3px}
+.ex-seg button{border:none;background:none;font-family:var(--font-body);font-size:.85rem;font-weight:500;color:var(--navy);padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.ex-seg button[aria-pressed="true"]{background:var(--orange);font-weight:600}
+.ex-sel{display:inline-flex;align-items:center;gap:6px;background:var(--cream);border-radius:999px;padding:0 6px 0 14px;font-size:.8rem;color:var(--text-light);font-weight:600}
+.ex-sel select{border:none;background:transparent;font-family:var(--font-body);font-size:.86rem;font-weight:500;color:var(--navy);padding:8px 6px;cursor:pointer}
+.ex-sel select:focus{outline:2px solid var(--navy);border-radius:8px}
+.ex-check{display:inline-flex;align-items:center;gap:7px;font-size:.86rem;font-weight:500;color:var(--navy);cursor:pointer;padding:0 6px}
+.ex-check input{width:16px;height:16px;accent-color:var(--navy)}
+.ex-row2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ex-active{display:flex;gap:6px;flex-wrap:wrap;min-height:4px}
+.ex-right .ex-sel{background:var(--white);box-shadow:var(--shadow)}
+.ex-filters{flex-wrap:nowrap}
+@media(max-width:900px){.ex-filters{flex-wrap:wrap}}
+.ex-active button{font-family:var(--font-body);font-size:.8rem;font-weight:600;border:none;background:var(--orange-light);color:var(--navy);padding:6px 12px;border-radius:999px;cursor:pointer}
+.ex-active button span{margin-left:4px}
+.ex-active .ex-clear{background:none;text-decoration:underline}
+.ex-empty{text-align:center;background:var(--white);border-radius:20px;box-shadow:var(--shadow);padding:56px 20px}
+.ex-empty h3{font-size:1.3rem;margin-bottom:6px}
+.ex-empty p{color:var(--text-light);margin-bottom:18px}
+.ex-seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.ex-sel select{width:auto}
+.ex-bar{flex-wrap:nowrap}
+@media(max-width:1100px){.ex-bar{flex-wrap:wrap}}
+@media(max-width:700px){.ex-bar{border-radius:16px}.ex-seg{width:100%}.ex-search{width:100%}.ex-filters{width:100%}}
+
+.video-poster{display:block;background:#1F2A44 center/cover no-repeat;text-decoration:none}
+.video-poster::before{content:"";position:absolute;inset:0;background:rgba(31,42,68,.35);transition:background .2s}
+.video-poster:hover::before{background:rgba(31,42,68,.2)}
+.vp-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--orange);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:1.7rem;padding-left:6px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .2s}
+.video-poster:hover .vp-play{transform:translate(-50%,-50%) scale(1.08)}
+.vp-note{position:absolute;left:16px;bottom:14px;background:rgba(255,255,255,.95);color:var(--navy);font-weight:600;font-size:.85rem;padding:6px 12px;border-radius:999px}
+
+/* ── Utils ── */
+.mt-sm{margin-top:8px}.mt-md{margin-top:16px}.mt-lg{margin-top:32px}
+.text-center{text-align:center}
+.text-muted{color:var(--text-light)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:600px){
+  .hero h1{font-size:1.6rem}
+  .result-card{flex-direction:column;align-items:stretch}
+  .match-ring{align-self:flex-end;width:52px;height:52px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ NAVBAR ══════ -->
+<nav class="navbar" id="navbar">
+<div class="container">
+  <div class="nav-brand" onclick="go('home')">
+    <svg viewBox="0 0 100 108" width="30" height="32" aria-hidden="true"><path d="M16 42 A34 34 0 1 1 68 71 L64 86 L36 86 L32 71 A34 34 0 0 1 16 42 Z" fill="#F28C28"/><rect x="36" y="90" width="28" height="6" rx="2" fill="#1F2A44"/><rect x="39" y="99" width="22" height="6" rx="2" fill="#1F2A44"/><g fill="#FFF4E3"><circle cx="50" cy="44" r="13"/><g><rect x="46.5" y="25" width="7" height="8" rx="1"/></g><rect x="46.5" y="25" width="7" height="8" rx="1" transform="rotate(45 50 44)"/><rect x="46.5" y="25" width="7" height="8" rx="1" transform="rotate(90 50 44)"/><rect x="46.5" y="25" width="7" height="8" rx="1" transform="rotate(135 50 44)"/><rect x="46.5" y="25" width="7" height="8" rx="1" transform="rotate(180 50 44)"/><rect x="46.5" y="25" width="7" height="8" rx="1" transform="rotate(225 50 44)"/><rect x="46.5" y="25" width="7" height="8" rx="1" transform="rotate(270 50 44)"/><rect x="46.5" y="25" width="7" height="8" rx="1" transform="rotate(315 50 44)"/></g><circle cx="50" cy="44" r="5" fill="#F28C28"/></svg>
+    DIY Matcher
+  </div>
+  <div class="nav-links">
+    <button onclick="go('home')" data-nav="home">Home</button>
+    <button onclick="go('wizard')" data-nav="wizard">Find projects</button>
+    <button onclick="go('explore')" data-nav="explore">Explore</button>
+    <button onclick="go('dashboard')" data-nav="dashboard">Dashboard</button>
+    <button onclick="go('admin')" data-nav="admin" id="navAdmin" style="display:none">Admin</button>
+  </div>
+  <div class="nav-user" id="navUser"></div>
+</div>
+</nav>
+
+<!-- ══════ AUTH PAGE ══════ -->
+<div class="page" id="page-auth">
+<div class="auth-split">
+  <aside class="auth-side">
+    <div class="auth-brand"><svg viewBox="0 0 100 108" width="40" height="44" aria-hidden="true"><path d="M16 42 A34 34 0 1 1 68 71 L64 86 L36 86 L32 71 A34 34 0 0 1 16 42 Z" fill="#F28C28"/><rect x="36" y="90" width="28" height="6" rx="2" fill="#1F2A44"/><rect x="39" y="99" width="22" height="6" rx="2" fill="#1F2A44"/><g fill="#FFF4E3"><circle cx="50" cy="44" r="13"/><g><rect x="46.5" y="25" width="7" height="8" rx="1"/></g><rect x="46.5" y="25" width="7" height="8" rx="1" transform="rotate(45 50 44)"/><rect x="46.5" y="25" width="7" height="8" rx="1" transform="rotate(90 50 44)"/><rect x="46.5" y="25" width="7" height="8" rx="1" transform="rotate(135 50 44)"/><rect x="46.5" y="25" width="7" height="8" rx="1" transform="rotate(180 50 44)"/><rect x="46.5" y="25" width="7" height="8" rx="1" transform="rotate(225 50 44)"/><rect x="46.5" y="25" width="7" height="8" rx="1" transform="rotate(270 50 44)"/><rect x="46.5" y="25" width="7" height="8" rx="1" transform="rotate(315 50 44)"/></g><circle cx="50" cy="44" r="5" fill="#F28C28"/></svg><span>DIY Matcher</span></div>
+    <h2 class="auth-head">Turn what is already in your home into your next project.</h2>
+    <ol class="auth-points">
+      <li><b>Tell us what you have.</b> Tap your materials, tools, budget and free time.</li>
+      <li><b>Get your best matches.</b> Every project gets a match score, ranked for you.</li>
+      <li><b>Build it step by step.</b> Video, checklist, missing items and safety notes.</li>
+    </ol>
+  </aside>
+  <main class="auth-main">
+  <div class="auth-wrap">
+    <button class="back-btn" onclick="closeAuth()">← Back to browsing</button>
+    <p id="authNote" class="auth-note" style="display:none"></p>
+    <h1 id="authTitle">Create your account</h1>
+    <p id="authSub">Find DIY projects that match your tools and skills</p>
+
+    <div id="authForm" class="card" style="text-align:left">
+      <div class="form-group" id="nameGroup">
+        <label for="authName">Name</label>
+        <input type="text" id="authName" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label for="authEmail">Email</label>
+        <input type="email" id="authEmail" placeholder="you@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="authPass">Password</label>
+        <input type="password" id="authPass" placeholder="At least 6 characters" required minlength="6">
+      </div>
+      <button class="btn btn-primary" type="button" style="width:100%" id="authBtn" onclick="handleAuth()">Sign Up</button>
+    </div>
+    <p class="auth-toggle" style="margin-top:6px;font-size:.8rem">Admin demo login: admin@diymatcher.com / admin123</p>
+    <p class="auth-toggle" id="authToggle">Already have an account? <a href="javascript:void(0)" onclick="toggleAuth()">Log in</a></p>
+  </div>
+  </main>
+</div>
+</div>
+
+<!-- ══════ HOME PAGE ══════ -->
+<div class="page" id="page-home">
+<section class="t-hero">
+  <div class="container">
+    <h1 class="t-title">Turn <span class="pill" id="pill1"></span> cardboard, <span class="pill" id="pill2"></span> bottles and <span class="pill" id="pill3"></span> old jars into something <em>you made.</em></h1>
+    <div class="t-picker">
+      <div class="t-picker-head">
+        <p><b>What is on your table right now?</b> Tap a few things.</p>
+        <p class="t-live" id="pickLive" aria-live="polite"></p>
+      </div>
+      <div class="t-chips" id="pickChips"></div>
+      <div class="t-picker-foot">
+        <button class="btn btn-primary btn-lg" onclick="pickGo()">Show my matches</button>
+        <form class="t-search" onsubmit="event.preventDefault();homeSearch()"><label for="homeQ" class="visually-hidden">Search projects</label><input id="homeQ" placeholder="or search: planter, light, bracelet"><button type="submit" aria-label="Search">→</button></form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="g-strip" aria-label="Project gallery">
+  <div class="g-head container"><span>A peek at what people build</span><button class="w-link" style="color:var(--navy)" onclick="go('explore')">See all →</button></div>
+  <div class="g-row"><div class="g-track" id="galRow1"></div></div>
+  <div class="g-row"><div class="g-track rev" id="galRow2"></div></div>
+</section>
+
+<section class="h-how">
+  <div class="container">
+    <h2>How it works</h2>
+    <ol class="h-steps">
+      <li><b>Pick what you have</b><span>Tap your materials and tools. No typing.</span></li>
+      <li><b>Set budget, time and skill</b><span>Under Rs. 500? Only an hour? Just a beginner? Fine.</span></li>
+      <li><b>Get ranked matches</b><span>Every project gets a score out of 100, with the reason.</span></li>
+      <li><b>Build and tick it off</b><span>Video, steps, missing items and badges as you go.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="container w-sec">
+  <div class="b-head">
+    <h2>Popular projects</h2>
+    <div class="b-tabs" role="tablist" id="popTabs">
+      <button role="tab" data-pop="beginner" aria-selected="true" onclick="setPop('beginner')">Beginner picks</button>
+      <button role="tab" data-pop="quick" aria-selected="false" onclick="setPop('quick')">Under 1 hour</button>
+      <button role="tab" data-pop="cheap" aria-selected="false" onclick="setPop('cheap')">Under Rs. 100</button>
+      <button role="tab" data-pop="recycle" aria-selected="false" onclick="setPop('recycle')">From waste</button>
+    </div>
+  </div>
+  <div class="bento" id="homeFeatured"></div>
+  <div class="b-foot"><button class="e-cta-link" onclick="go('explore')">View all projects →</button></div>
+</section>
+
+<section class="tilt-zone" id="tiltZone" aria-hidden="true">
+  <div class="tilt-strip t1"><div class="tilt-inner" id="tilt1"></div></div>
+  <div class="tilt-strip t2"><div class="tilt-inner" id="tilt2"></div></div>
+</section>
+
+<section class="w-band">
+  <div class="container">
+    <div class="w-sec-head"><div><h2>Explore by category</h2><p>From recycled crafts to beginner electronics.</p></div></div>
+    <div class="cat-grid" id="homeCats"></div>
+  </div>
+</section>
+
+<section class="container w-sec">
+  <div class="w-feature">
+    <div class="w-feature-img" id="featImg1"></div>
+    <div>
+      <span class="w-tag">Smart matching</span>
+      <h2>Every project gets a score, and the reason behind it</h2>
+      <p>Your materials count for 35% of the score, tools 20%, budget 20%, skill 15% and time 10%. You see exactly why a project ranks where it does.</p>
+      <button class="btn btn-primary" onclick="go('wizard')">Try the matcher</button>
+    </div>
+  </div>
+  <div class="w-feature rev">
+    <div class="w-feature-img" id="featImg2"></div>
+    <div>
+      <span class="w-tag">Missing items</span>
+      <h2>Know what to buy before you start</h2>
+      <p>Tick what you already have. The checklist shows what is still missing, roughly what it costs, and what you can use instead.</p>
+      <button class="btn btn-ghost" onclick="go('explore')">Browse projects</button>
+    </div>
+  </div>
+</section>
+
+<section class="container e-faq">
+  <div class="e-faq-left">
+    <h2>Questions,<br>answered.</h2>
+    <p>Still not sure? The fastest way to see is to try it.</p>
+    <button class="btn btn-ghost" onclick="go('wizard')">Try the matcher</button>
+  </div>
+  <div class="e-faq-list">
+    <details><summary>Is DIY Matcher free?</summary><p>Yes. Browsing and matching are open to everyone. Create a free account to open full project guides and save your progress.</p></details>
+    <details><summary>I am a complete beginner. Will this work for me?</summary><p>Yes. Set your skill level to Beginner and the matcher pushes easier projects to the top.</p></details>
+    <details><summary>Do I need to buy special tools?</summary><p>Most projects use things like scissors, glue and a ruler. Each project shows what you are missing before you start.</p></details>
+    <details><summary>How is the match score worked out?</summary><p>It is a weighted score: materials 35%, tools 20%, budget 20%, skill 15% and time 10%, added up out of 100.</p></details>
+  </div>
+</section>
+
+<section class="e-cta">
+  <div class="container">
+    <h2 class="e-cta-title">Your next project is already <span class="pill" id="pill4"></span> in your drawer.</h2>
+    <div class="e-cta-row">
+      <button class="btn btn-primary btn-lg" onclick="go('wizard')">Find my projects</button>
+      <button class="e-cta-link" onclick="go('explore')">or browse all projects →</button>
+    </div>
+  </div>
+</section>
+
+<footer class="e-foot">
+  <div class="container">
+    <div class="e-foot-grid">
+      <div class="e-foot-about"><div class="w-foot-brand" id="footBrand"></div><p>Find DIY projects that fit the materials, tools, budget and time you already have.</p></div>
+      <div><h4>Explore</h4><button onclick="go('explore')">All projects</button><button onclick="go('wizard')">Find my projects</button><button onclick="go('dashboard')">My dashboard</button></div>
+      <div><h4>Categories</h4><div id="footCats"></div></div>
+      <div><h4>Account</h4><button onclick="openAuth(false)">Sign up</button><button onclick="openAuth(true)">Log in</button></div>
+    </div>
+    <div class="e-wordmark" aria-hidden="true">DIY Matcher</div>
+    <div class="e-base"><span>DIY Matcher</span><button onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button></div>
+  </div>
+</footer>
+</div>
+
+<!-- ══════ WIZARD PAGE ══════ -->
+<div class="page" id="page-wizard">
+<div class="container wz-wrap">
+  <header class="wz-head">
+    <h1>Find your projects</h1>
+    <p>Four quick steps. Tap what you have, we do the matching.</p>
+  </header>
+
+  <ol class="wz-steps" id="wizStepper">
+    <li class="stepper-step" data-s="0"><button onclick="wizGoto(0)"><b>1</b><span>Materials</span></button></li>
+    <li class="stepper-step" data-s="1"><button onclick="wizGoto(1)"><b>2</b><span>Tools</span></button></li>
+    <li class="stepper-step" data-s="2"><button onclick="wizGoto(2)"><b>3</b><span>Skill, budget, time</span></button></li>
+    <li class="stepper-step" data-s="3"><button onclick="wizGoto(3)"><b>4</b><span>Your matches</span></button></li>
+  </ol>
+
+  <div class="wz-grid">
+    <div class="wz-main">
+      <div class="wiz-step" data-ws="0">
+        <div class="wz-card">
+          <div class="wz-card-head"><div><h2>What materials do you have?</h2><p>Pick everything lying around. More picks, better matches.</p></div>
+            <div class="wz-tools"><input class="wz-filter" id="matSearch" placeholder="Filter materials" oninput="renderChips('matChips',ALL_MATERIALS,selectedMats,'mat')"><button class="wz-mini" onclick="clearPicks('mat')">Clear</button></div></div>
+          <div id="matChips"></div>
+        </div>
+        <div class="wz-nav"><span class="wz-nav-info" data-info></span><button class="btn btn-primary btn-lg" onclick="wizNext()">Next: tools →</button></div>
+      </div>
+
+      <div class="wiz-step" data-ws="1" style="display:none">
+        <div class="wz-card">
+          <div class="wz-card-head"><div><h2>Which tools can you use?</h2><p>Only the ones you can get your hands on today.</p></div>
+            <div class="wz-tools"><input class="wz-filter" id="toolSearch" placeholder="Filter tools" oninput="renderChips('toolChips',ALL_TOOLS,selectedTools,'tool')"><button class="wz-mini" onclick="clearPicks('tool')">Clear</button></div></div>
+          <div id="toolChips" class="wz-chips"></div>
+        </div>
+        <div class="wz-nav"><button class="btn btn-ghost" onclick="wizPrev()">← Back</button><span class="wz-nav-info" data-info></span><button class="btn btn-primary btn-lg" onclick="wizNext()">Next: skill and budget →</button></div>
+      </div>
+
+      <div class="wiz-step" data-ws="2" style="display:none">
+        <div class="wz-card">
+          <h2>How skilled are you?</h2>
+          <div class="wz-seg3" id="segSkill"></div>
+          <h2 class="wz-sub">What can you spend?</h2>
+          <div class="wz-pills" id="segBudget"></div>
+          <h2 class="wz-sub">How much time do you have?</h2>
+          <div class="wz-pills" id="segTime"></div>
+          <h2 class="wz-sub">What are you into? <small>Pick any, or none for everything</small></h2>
+          <div class="wz-pills" id="segInterest"></div>
+          <input type="hidden" id="wizSkill" value="1"><input type="hidden" id="wizBudget" value="500"><input type="hidden" id="wizTime" value="120"><input type="hidden" id="wizInterest" value="">
+        </div>
+        <div class="wz-nav"><button class="btn btn-ghost" onclick="wizPrev()">← Back</button><span class="wz-nav-info" data-info></span><button class="btn btn-primary btn-lg" onclick="wizNext()">Show my matches →</button></div>
+      </div>
+
+      <div class="wiz-step" data-ws="3" style="display:none">
+        <div class="wz-res-head">
+          <div><h2 id="resTitle">Your matches</h2><p class="text-muted" id="resSub"></p></div>
+          <div class="wz-tools"><label for="resSort" class="visually-hidden">Sort</label>
+            <select id="resSort" class="wz-filter" onchange="resLimit=12;runMatcher()"><option value="score">Best match</option><option value="cost">Cheapest first</option><option value="time">Quickest first</option></select>
+            <button class="btn btn-ghost btn-sm" onclick="wizGoto(0)">Edit answers</button></div>
+        </div>
+        <div id="wizResults"></div>
+      </div>
+    </div>
+
+    <aside class="wz-kit" id="wzKit" aria-live="polite"></aside>
+  </div>
+</div>
+</div>
+
+<!-- ══════ EXPLORE PAGE ══════ -->
+<div class="page" id="page-explore">
+<div class="container ex-wrap">
+  <header class="ex-head">
+    <div><h1>Explore projects</h1><p id="exCount"></p></div>
+    <div class="ex-search"><label for="exploreSearch" class="visually-hidden">Search projects</label>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" id="exploreSearch" placeholder="Search by name or material, like bottle" oninput="renderExplore()"></div>
+  </header>
+
+  <div class="ex-cats" id="exCats" role="group" aria-label="Category"></div>
+
+  <div class="ex-bar">
+    <div class="ex-filters">
+      <div class="ex-seg" id="exDiffSeg" role="group" aria-label="Difficulty"></div>
+      <label class="ex-sel"><span>Time</span><select id="exTime" onchange="renderExplore()"><option value="">Any</option><option value="30">30 min</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option></select></label>
+      <label class="ex-sel"><span>Cost</span><select id="exCost" onchange="renderExplore()"><option value="">Any</option><option value="100">Rs. 100</option><option value="300">Rs. 300</option><option value="500">Rs. 500</option><option value="1000">Rs. 1,000</option></select></label>
+    </div>
+
+  </div>
+  <div class="ex-row2"><div class="ex-active" id="exActive"></div><div class="ex-filters ex-right"><label class="ex-check"><input type="checkbox" id="exVideo" onchange="renderExplore()"> With video</label>
+    <label class="ex-sel"><span>Sort</span><select id="exSort" onchange="renderExplore()"><option value="az">A to Z</option><option value="quick">Quickest</option><option value="cheap">Cheapest</option><option value="easy">Easiest</option></select></label></div></div>
+
+  <input type="hidden" id="exploreCat" value=""><input type="hidden" id="exploreDiff" value="">
+  <div id="exploreList"></div>
+</div>
+</div>
+
+<!-- ══════ DETAIL PAGE ══════ -->
+<div class="page" id="page-detail">
+<div class="container">
+  <div id="detailContent"></div>
+</div>
+</div>
+
+<!-- ══════ DASHBOARD PAGE ══════ -->
+<div class="page" id="page-dashboard">
+<div class="container">
+  <h1 style="margin-bottom:20px">My Dashboard</h1>
+  <div id="dashTop"></div>
+  <div class="dash-tabs">
+    <button class="dash-tab active" onclick="dashTab('fav',this)">Favorites</button>
+    <button class="dash-tab" onclick="dashTab('history',this)">History</button>
+    <button class="dash-tab" onclick="dashTab('completed',this)">Completed</button>
+  </div>
+  <div id="dashContent"></div>
+</div>
+</div>
+
+<!-- ══════ ADMIN PORTAL ══════ -->
+<div class="page" id="page-admin">
+<div class="container" style="max-width:1180px">
+  <div class="admin-layout">
+    <nav class="admin-side" aria-label="Admin sections">
+      <h3>Admin portal</h3>
+      <button data-asec="analytics" onclick="adminSec('analytics')">Analytics</button>
+      <button data-asec="projects" onclick="adminSec('projects')">Projects</button>
+      <button data-asec="form" onclick="adminSec('form')">Add project</button>
+      <button data-asec="users" onclick="adminSec('users')">Users</button>
+      <button data-asec="catalog" onclick="adminSec('catalog')">Materials &amp; tools</button>
+    </nav>
+    <section id="adminMain"></section>
+  </div>
+</div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   DATA: 40 DIY Projects
+   ═══════════════════════════════════════════ */
+
+const ALL_MATERIALS=[
+  {id:1,code:'cardboard',name:'Cardboard',cat:'paper',price:0,sub:null},
+  {id:2,code:'paper',name:'Paper/Newspaper',cat:'paper',price:0,sub:null},
+  {id:3,code:'plastic_bottles',name:'Plastic Bottles',cat:'recycling',price:0,sub:null},
+  {id:4,code:'glue',name:'Glue/Adhesive',cat:'adhesive',price:50,sub:null},
+  {id:5,code:'hot_glue',name:'Hot Glue Sticks',cat:'adhesive',price:100,sub:'glue'},
+  {id:6,code:'paint',name:'Paint/Acrylic Paint',cat:'finishing',price:200,sub:null},
+  {id:7,code:'wood_planks',name:'Wood Planks/Boards',cat:'wood',price:400,sub:'cardboard'},
+  {id:8,code:'plywood',name:'Plywood Sheet',cat:'wood',price:500,sub:'cardboard'},
+  {id:9,code:'nails',name:'Nails/Screws',cat:'hardware',price:80,sub:null},
+  {id:10,code:'wire',name:'Wire/Copper Wire',cat:'metal',price:60,sub:null},
+  {id:11,code:'fabric',name:'Fabric/Cloth',cat:'textile',price:150,sub:null},
+  {id:12,code:'yarn',name:'Yarn/String/Jute',cat:'textile',price:100,sub:null},
+  {id:13,code:'tin_cans',name:'Tin Cans',cat:'recycling',price:0,sub:null},
+  {id:14,code:'glass_jars',name:'Glass Jars',cat:'recycling',price:0,sub:'plastic_bottles'},
+  {id:15,code:'led',name:'LED Lights/Fairy Lights',cat:'electronics',price:150,sub:null},
+  {id:16,code:'battery',name:'Batteries (AA/9V)',cat:'electronics',price:60,sub:null},
+  {id:17,code:'arduino',name:'Arduino Board',cat:'electronics',price:800,sub:null},
+  {id:18,code:'popsicle_sticks',name:'Popsicle Sticks/Ice Cream Sticks',cat:'craft',price:80,sub:null},
+  {id:19,code:'beads',name:'Beads/Buttons',cat:'craft',price:100,sub:null},
+  {id:20,code:'ribbon',name:'Ribbon/Tape',cat:'craft',price:60,sub:null},
+  {id:21,code:'foam',name:'Foam Sheet/Thermocol',cat:'craft',price:80,sub:'cardboard'},
+  {id:22,code:'cement',name:'Cement/Plaster of Paris',cat:'heavy',price:200,sub:null},
+  {id:23,code:'rope',name:'Rope/Twine',cat:'textile',price:80,sub:'yarn'},
+  {id:24,code:'sandpaper',name:'Sandpaper',cat:'finishing',price:40,sub:null},
+  {id:25,code:'varnish',name:'Varnish/Wood Polish',cat:'finishing',price:250,sub:null},
+  {id:26,code:'old_clothes',name:'Old Clothes/T shirts',cat:'recycling',price:0,sub:'fabric'},
+  {id:27,code:'bamboo',name:'Bamboo Sticks',cat:'wood',price:60,sub:'popsicle_sticks'},
+  {id:28,code:'cd_dvd',name:'Old CDs/DVDs',cat:'recycling',price:0,sub:null},
+  {id:29,code:'resistors',name:'Resistors/Capacitors',cat:'electronics',price:40,sub:null},
+  {id:30,code:'motor',name:'DC Motor',cat:'electronics',price:120,sub:null}
+];
+
+const ALL_TOOLS=[
+  {id:1,code:'scissors',name:'Scissors'},
+  {id:2,code:'ruler',name:'Ruler/Scale'},
+  {id:3,code:'glue_gun',name:'Glue Gun'},
+  {id:4,code:'cutter',name:'Cutter Knife'},
+  {id:5,code:'hammer',name:'Hammer'},
+  {id:6,code:'drill',name:'Drill'},
+  {id:7,code:'saw',name:'Hand Saw'},
+  {id:8,code:'pliers',name:'Pliers'},
+  {id:9,code:'screwdriver',name:'Screwdriver'},
+  {id:10,code:'paintbrush',name:'Paintbrush'},
+  {id:11,code:'pencil',name:'Pencil/Marker'},
+  {id:12,code:'sandpaper_tool',name:'Sanding Block'},
+  {id:13,code:'wire_stripper',name:'Wire Stripper'},
+  {id:14,code:'soldering_iron',name:'Soldering Iron'},
+  {id:15,code:'measuring_tape',name:'Measuring Tape'},
+  {id:16,code:'needle',name:'Needle & Thread'},
+  {id:17,code:'stapler',name:'Stapler'}
+];
+
+const PROJECTS=[
+  {id:1,title:'Cardboard Desk Organizer',cat:'home_utility',diff:1,time:60,cost:100,
+    desc:'Turn a few cardboard boxes into a desk organizer with compartments for pens, sticky notes and stationery.',
+    mats:[1,4],mats_opt:[6],tools:[1,2,11],
+    steps:['Measure and mark sections on cardboard (3 dividers, 1 base 20x15cm)','Cut out all pieces with scissors','Score fold lines with ruler','Assemble compartments using glue','Let dry 20 minutes','Decorate with paper or paint (optional)'],
+    safety:['Use a cutting mat under cardboard','Keep glue away from eyes']},
+  {id:2,title:'Handmade Photo Frame',cat:'decoration',diff:1,time:45,cost:50,
+    desc:'Craft a personalized photo frame from cardboard and decorative paper.',
+    mats:[1,2,4],mats_opt:[19,20],tools:[1,2,11],
+    steps:['Cut two cardboard rectangles (15x20cm)','Cut a window in the front piece (10x15cm)','Glue decorative paper to the front','Attach beads or ribbon if desired','Glue three edges of both pieces together, leaving top open for photo','Attach a cardboard stand on the back'],
+    safety:['Careful with scissors near fingers']},
+  {id:3,title:'Cardboard Pen Holder',cat:'home_utility',diff:1,time:30,cost:30,
+    desc:'A simple cylindrical pen holder made from recycled cardboard rolls or sheets.',
+    mats:[1,4],mats_opt:[6,2],tools:[1,11],
+    steps:['Roll cardboard into a cylinder (8cm diameter, 12cm height)','Glue the seam','Cut a circular base and glue it on','Wrap with decorative paper','Let dry completely'],
+    safety:['Ensure base is firm before use']},
+  {id:4,title:'Plastic Bottle Planter',cat:'garden',diff:1,time:30,cost:0,
+    desc:'Upcycle a plastic bottle into a small planter for herbs or succulents.',
+    mats:[3,23],mats_opt:[6],tools:[1,4],
+    steps:['Cut bottle in half horizontally','Poke drainage holes in the bottom','Optionally paint the outside','Tie rope around the top for hanging','Fill with soil and plant'],
+    safety:['Sand sharp cut edges','Poke holes away from your hand']},
+  {id:5,title:'Newspaper Basket',cat:'recycling',diff:1,time:90,cost:30,
+    desc:'Weave old newspapers into a sturdy decorative basket.',
+    mats:[2,4],mats_opt:[6],tools:[1,2],
+    steps:['Roll 25+ newspaper tubes (wrap around a pencil and glue the end)','Arrange 8 tubes in a star for the base','Begin weaving a new tube over and under the star arms','Build up the walls by bending tubes upward','Tuck ends inside when desired height is reached','Optionally paint and varnish'],
+    safety:['Newsprint ink may stain hands, wear gloves if sensitive']},
+  {id:6,title:'Mason Jar Lantern',cat:'decoration',diff:1,time:40,cost:200,
+    desc:'Turn a glass jar into a beautiful lantern with fairy lights.',
+    mats:[14,15,12],mats_opt:[6,19],tools:[1,3],
+    steps:['Clean and dry the jar','Wrap jute string around the top for a handle','Place fairy lights inside','Optionally paint the jar with translucent colors','Glue beads around the rim for decoration'],
+    safety:['Use LED lights only, never candles in sealed jars','Handle glass carefully']},
+  {id:7,title:'Tin Can Pencil Holder',cat:'recycling',diff:1,time:30,cost:50,
+    desc:'Transform a cleaned tin can into a decorated pencil holder.',
+    mats:[13,4,2],mats_opt:[6,20],tools:[1,10,11],
+    steps:['Clean tin can and remove label','Sand any sharp edges','Wrap with decorative paper or fabric using glue','Add ribbon trim around top and bottom','Let dry'],
+    safety:['File sharp edges of the can carefully','Wear gloves when sanding metal']},
+  {id:8,title:'Popsicle Stick Coasters',cat:'home_utility',diff:1,time:45,cost:100,
+    desc:'Create rustic coasters by arranging popsicle sticks in a square pattern.',
+    mats:[18,4],mats_opt:[6,25],tools:[1,2],
+    steps:['Lay 7 sticks side by side','Glue 2 sticks across the back perpendicular','Let dry','Sand edges smooth','Apply paint or varnish','Make 4 to 6 for a set'],
+    safety:['Sand with the grain to avoid splinters']},
+  {id:9,title:'Cardboard Wall Shelf',cat:'home_utility',diff:2,time:120,cost:100,
+    desc:'Build a small decorative wall shelf from layered cardboard.',
+    mats:[1,4],mats_opt:[6,2],tools:[1,2,4,11],
+    steps:['Design shelf shape (hexagon or rectangle, ~30cm)','Cut 15+ identical shapes from cardboard','Layer and glue together for thickness','Let dry under weight for 2 hours','Sand edges','Paint or cover with paper','Mount using adhesive strips'],
+    safety:['Use a cutting mat','Keep cutter blade retracted when not in use']},
+  {id:10,title:'Fabric Tote Bag',cat:'fashion',diff:2,time:120,cost:200,
+    desc:'Sew a reusable tote bag from fabric scraps or old clothes.',
+    mats:[11,12],mats_opt:[19],tools:[1,16,2,11],
+    steps:['Cut two rectangles (40x35cm) from fabric','Pin together with right sides facing','Sew three sides with 1cm seam','Fold top edge and sew hem','Cut two strips (50x8cm) for handles','Sew handles to inside top of bag','Turn right side out'],
+    safety:['Watch fingers near needle','Use a thimble']},
+  {id:11,title:'Wooden Phone Stand',cat:'woodworking',diff:2,time:90,cost:300,
+    desc:'Carve a simple phone stand from a small block of wood.',
+    mats:[7,24],mats_opt:[25],tools:[7,5,12,15],
+    steps:['Mark a 15x8cm block of wood','Cut to size with hand saw','Sand all surfaces with 80 grit then 220 grit','Cut a groove (1cm deep, 1.5cm wide) for the phone','Sand the groove smooth','Apply varnish and let dry 24 hours'],
+    safety:['Clamp wood when sawing','Sand in a ventilated area','Wear safety glasses']},
+  {id:12,title:'Popsicle Stick House',cat:'decoration',diff:2,time:180,cost:200,
+    desc:'Build a detailed miniature house from popsicle sticks.',
+    mats:[18,4],mats_opt:[6,1],tools:[1,2,3,11],
+    steps:['Build 4 walls by laying sticks side by side and gluing cross sticks','Let each wall dry 30 minutes','Glue walls together at right angles','Build a triangular gable on 2 walls','Lay sticks for the roof on both sides','Glue a cardboard base','Paint and add details'],
+    safety:['Glue gun tip is very hot','Work on a heat safe surface']},
+  {id:13,title:'CD Mosaic Art',cat:'recycling',diff:1,time:60,cost:50,
+    desc:'Create shimmering mosaic wall art from broken CDs.',
+    mats:[28,1,4],mats_opt:[6],tools:[1,11],
+    steps:['Cut CDs into small irregular pieces (wear gloves)','Draw or print a simple design on cardboard backing','Apply glue to small sections','Arrange CD pieces like tiles, leaving small gaps','Fill all areas','Let dry completely before hanging'],
+    safety:['CD edges are sharp, wear thick gloves','Work on a protected surface','Keep CD fragments away from children']},
+  {id:14,title:'Jute Wrapped Vase',cat:'decoration',diff:1,time:40,cost:120,
+    desc:'Wrap a jar or bottle with jute rope for a rustic vase.',
+    mats:[14,23,5],mats_opt:[19,20],tools:[3],
+    steps:['Clean and dry the jar','Start from the bottom, apply hot glue in sections','Wrap jute tightly around the jar','Continue to the top','Add decorative elements (ribbon, beads)','Let cool completely'],
+    safety:['Hot glue gun burns easily','Let glue cool before touching']},
+  {id:15,title:'Foam Sheet Pencil Topper',cat:'paper_crafts',diff:1,time:20,cost:60,
+    desc:'Make fun animal shaped pencil toppers from foam sheets.',
+    mats:[21,4],mats_opt:[19],tools:[1,11],
+    steps:['Draw animal shapes on foam (bunny, frog, flower)','Cut shapes out','Cut a small strip for pencil grip','Roll strip and glue around pencil top','Attach the animal shape','Add bead eyes if desired'],
+    safety:['Use child safe scissors for younger makers']},
+  {id:16,title:'Recycled Paper Bowl',cat:'recycling',diff:1,time:60,cost:20,
+    desc:'Form a decorative bowl by layering strips of old magazines or newspapers.',
+    mats:[2,4],mats_opt:[25],tools:[1,10],
+    steps:['Tear paper into 3cm strips','Inflate a balloon','Apply glue layer on the balloon (top half)','Layer paper strips criss crossing, 5+ layers','Let dry completely (overnight)','Pop balloon and trim edges','Optionally paint or varnish'],
+    safety:['Work in ventilated area if using varnish']},
+  {id:17,title:'Wooden Bookshelf',cat:'woodworking',diff:3,time:300,cost:1500,
+    desc:'Build a small 3 shelf bookcase from wood planks.',
+    mats:[7,9,24],mats_opt:[25,6],tools:[7,5,6,9,15,12],
+    steps:['Measure and cut 2 side panels (80x20cm)','Cut 3 shelves (60x20cm)','Sand all pieces','Mark shelf positions on side panels','Drill pilot holes','Screw shelves to sides','Sand joints','Apply varnish or paint'],
+    safety:['Clamp all pieces when drilling','Wear safety glasses and ear protection','Sand in ventilated area','Have someone hold pieces steady']},
+  {id:18,title:'LED Night Light',cat:'electronics',diff:2,time:60,cost:200,
+    desc:'Build a simple LED night light in a decorative housing.',
+    mats:[15,16,1],mats_opt:[6,21],tools:[1,4,11],
+    steps:['Design a housing from cardboard (cube or cylinder)','Cut window shapes or patterns','Wire LED to battery with a switch','Place circuit inside the housing','Glue housing closed','Test light'],
+    safety:['Do not short circuit LED directly on battery','Use correct voltage LED for your battery']},
+  {id:19,title:'Macrame Wall Hanging',cat:'decoration',diff:2,time:180,cost:300,
+    desc:'Create a boho style macrame wall decoration using rope or yarn.',
+    mats:[23,27],mats_opt:[19],tools:[1,2],
+    steps:['Cut 12 pieces of rope (1.5m each)','Fold each in half over a bamboo stick','Learn the basic square knot','Create rows of alternating square knots','Continue for 40cm or desired length','Trim bottom into a V or straight line','Attach hanger string to bamboo'],
+    safety:['Rope burns from pulling too fast, use gloves if needed']},
+  {id:20,title:'Plastic Bottle Bird Feeder',cat:'garden',diff:1,time:30,cost:50,
+    desc:'Build a hanging bird feeder from a 2L plastic bottle.',
+    mats:[3,10,27],mats_opt:[6],tools:[1,4],
+    steps:['Cut two small openings on opposite sides of bottle','Insert bamboo sticks through for perches','Poke small drainage holes at bottom','Add wire at top for hanging','Fill with bird seed','Hang from a tree branch'],
+    safety:['Sand cut edges','Poke holes pointing away from body']},
+  {id:21,title:'Concrete Candle Holder',cat:'decoration',diff:2,time:120,cost:250,
+    desc:'Pour concrete into molds to make modern candle holders.',
+    mats:[22,3],mats_opt:[6,24],tools:[2,11],
+    steps:['Mix cement with water (follow package ratio)','Cut bottom off a large plastic bottle (outer mold)','Place a smaller bottle inside (inner mold, weighted)','Pour mixture between molds','Let cure 24 hours','Remove molds carefully','Sand rough edges','Place a tealight candle inside'],
+    safety:['Wear gloves when handling cement','Work in ventilated area','Cement is caustic, wash hands immediately if contact']},
+  {id:22,title:'Woven T Shirt Rug',cat:'recycling',diff:2,time:240,cost:0,
+    desc:'Cut old t shirts into strips and weave a small colorful rug.',
+    mats:[26,1],mats_opt:[4],tools:[1,2],
+    steps:['Cut t shirts into 3cm wide strips','Stretch strips to curl edges','Cut a cardboard loom (40x40cm)','Cut notches along top and bottom','String warp threads through notches','Weave t shirt strips through warp','Push rows tight','Tie off and remove from loom'],
+    safety:['Use sharp scissors for clean cuts']},
+  {id:23,title:'Bamboo Wind Chime',cat:'garden',diff:1,time:60,cost:150,
+    desc:'Craft a melodic wind chime from bamboo sticks and string.',
+    mats:[27,12,10],mats_opt:[19],tools:[7,6,1],
+    steps:['Cut 5 bamboo pieces in graduated lengths (15cm to 25cm)','Sand ends smooth','Drill a small hole near top of each piece','Cut a wooden or cardboard disc for the top','Drill 5 holes in the disc','Thread string through each bamboo and tie to disc','Add a sail at the bottom','Hang and enjoy'],
+    safety:['Clamp bamboo when drilling','Drill slowly to prevent splitting']},
+  {id:24,title:'Foam Sheet Mask',cat:'paper_crafts',diff:1,time:30,cost:100,
+    desc:'Design a colorful character mask from foam sheets for costumes or play.',
+    mats:[21,12,4],mats_opt:[19],tools:[1,11],
+    steps:['Draw mask outline on foam (animal, superhero, etc)','Cut out the shape','Cut eye holes','Decorate with additional foam pieces','Glue details in layers for 3D effect','Punch holes on sides','Thread elastic string through'],
+    safety:['Cut eye holes on a safe surface']},
+  {id:25,title:'Wooden Picture Ledge',cat:'woodworking',diff:2,time:90,cost:400,
+    desc:'Build a floating picture ledge to display photos without nails in the wall.',
+    mats:[7,9,24],mats_opt:[25],tools:[7,5,6,9,12,15],
+    steps:['Cut a base board (60x8cm)','Cut a front lip (60x3cm)','Sand both pieces','Glue and nail the lip to the base at 90 degrees','Sand the joint','Apply varnish','Mount on wall with L brackets'],
+    safety:['Clamp when sawing','Wear safety glasses when hammering']},
+  {id:26,title:'Arduino LED Blinker',cat:'electronics',diff:2,time:60,cost:900,
+    desc:'Your first Arduino project: make an LED blink with code.',
+    mats:[17,15,29],mats_opt:[1],tools:[13,14,8],
+    steps:['Connect LED long leg to Arduino pin 13 through a 220 ohm resistor','Connect short leg to GND','Open Arduino IDE on your computer','Paste the Blink example code','Upload to Arduino','LED should blink every second','Try changing delay values'],
+    safety:['Never connect LED directly without resistor','Unplug USB before changing wiring']},
+  {id:27,title:'Mini Fan (DC Motor)',cat:'electronics',diff:2,time:60,cost:250,
+    desc:'Build a small battery powered fan using a DC motor and cardboard blades.',
+    mats:[30,16,1,10],mats_opt:[21],tools:[1,4,8,11],
+    steps:['Cut 3 fan blades from cardboard (8cm each)','Attach blades to a small disc','Push disc onto motor shaft','Connect motor to battery using wire','Add a switch if desired','Mount motor on a cardboard stand','Test your fan!'],
+    safety:['Keep fingers away from spinning blades','Do not over-voltage the motor']},
+  {id:28,title:'Friendship Bracelet',cat:'fashion',diff:1,time:45,cost:50,
+    desc:'Braid a colorful friendship bracelet from yarn or embroidery thread.',
+    mats:[12],mats_opt:[19],tools:[1,2],
+    steps:['Cut 4 strands of yarn (60cm each, different colors)','Knot them together at top','Tape knot to table','Follow a chevron or candy stripe pattern','Braid until it wraps your wrist','Knot the end','Trim excess'],
+    safety:['No sharp tools needed, safe for all ages']},
+  {id:29,title:'Paper Mache Piggy Bank',cat:'paper_crafts',diff:2,time:180,cost:100,
+    desc:'Build a classic piggy bank using paper mache over a balloon.',
+    mats:[2,4,6],mats_opt:[1],tools:[1,10,11],
+    steps:['Inflate balloon','Tear newspaper into strips','Mix glue with water (1:1)','Apply 5 layers of paper strips over balloon','Add cardboard feet (4 small cylinders)','Add a cardboard snout','Let dry overnight','Pop balloon','Cut coin slot on top','Paint pink or your favorite color'],
+    safety:['Work on covered surface','Let each layer dry before next']},
+  {id:30,title:'Tire Planter',cat:'garden',diff:2,time:60,cost:200,
+    desc:'Paint an old tire and use it as a large garden planter.',
+    mats:[6,23],mats_opt:[],tools:[10,1],
+    steps:['Clean tire thoroughly','Place on a flat surface or hang with rope','Paint the outside with bright colors','Let dry','Place a plastic liner inside','Fill with soil','Plant flowers or herbs'],
+    safety:['Paint in ventilated area','Wear gloves when handling used tires']},
+  {id:31,title:'Plywood Clock',cat:'woodworking',diff:3,time:180,cost:600,
+    desc:'Create a custom wall clock from plywood with a clock mechanism.',
+    mats:[8,24],mats_opt:[6,25],tools:[7,6,12,2,11],
+    steps:['Draw a circle (25cm diameter) on plywood','Cut out with saw','Drill center hole for mechanism','Sand entire surface','Mark hour positions','Paint numbers or burn marks','Install clock mechanism from back','Attach hands','Insert battery'],
+    safety:['Clamp plywood securely when sawing','Wear mask when sanding']},
+  {id:32,title:'Beaded Keychain',cat:'fashion',diff:1,time:20,cost:80,
+    desc:'Thread beads onto wire to make a personalized keychain.',
+    mats:[19,10],mats_opt:[20],tools:[8,1],
+    steps:['Cut 15cm of wire','Bend a small loop at one end','Thread your chosen beads','Add letter beads for a name','Bend top into a loop','Attach a keyring'],
+    safety:['Wire ends can be sharp, bend inward']},
+  {id:33,title:'Cardboard Cat House',cat:'home_utility',diff:2,time:120,cost:50,
+    desc:'Build a cozy house for your cat from large cardboard boxes.',
+    mats:[1,4],mats_opt:[6,2],tools:[1,4,2,11],
+    steps:['Get a large box (at least 40x40cm)','Cut a rounded doorway','Cut windows on sides','Reinforce edges with extra cardboard','Build a pointed roof from two flaps','Decorate exterior','Place a soft cloth inside'],
+    safety:['Use cutter on a safe surface','Keep sharp tools away from pets']},
+  {id:34,title:'Embroidered Bookmark',cat:'paper_crafts',diff:1,time:40,cost:60,
+    desc:'Cross stitch a simple pattern on fabric to make a bookmark.',
+    mats:[11,12],mats_opt:[19],tools:[16,1,2],
+    steps:['Cut stiff fabric (5x18cm)','Draw a grid with pencil','Choose a simple pattern (heart, star)','Thread needle with colored yarn','Cross stitch following the grid','Finish back neatly','Fold edges and sew hem','Add a tassel from extra yarn'],
+    safety:['Thimble recommended for pushing needle']},
+  {id:35,title:'Arduino Temperature Display',cat:'electronics',diff:3,time:120,cost:1200,
+    desc:'Build a digital thermometer with Arduino and an LCD screen.',
+    mats:[17,29,10],mats_opt:[1],tools:[14,13,8],
+    steps:['Connect temperature sensor (LM35) to Arduino analog pin','Connect LCD screen (I2C) to SDA/SCL','Wire power and ground','Upload temperature reading code','Calibrate if needed','House in a cardboard or 3D printed case','Power via USB or battery pack'],
+    safety:['Soldering requires ventilation','Do not touch soldering iron tip','Let joints cool before handling']},
+  {id:36,title:'Rope Basket',cat:'home_utility',diff:2,time:120,cost:200,
+    desc:'Coil rope into a sturdy basket for storage.',
+    mats:[23,5],mats_opt:[11],tools:[3,1],
+    steps:['Start coiling rope in a flat spiral for the base (15cm diameter)','Hot glue every few centimeters to secure','Begin building walls by stacking coils','Angle coils slightly outward for bowl shape','Continue for 10 to 12cm height','Add fabric liner if desired','Trim and tuck end'],
+    safety:['Hot glue burns easily','Use a glue gun with a stand']},
+  {id:37,title:'CD Disco Ball',cat:'decoration',diff:2,time:90,cost:100,
+    desc:'Cover a ball with CD pieces to make a mini disco ball.',
+    mats:[28,4,12],mats_opt:[],tools:[1,11],
+    steps:['Get a foam ball or scrunch newspaper into a ball','Cut CDs into 1cm squares','Starting from bottom, glue pieces to the ball','Leave small gaps between pieces','Cover entire surface','Attach string at top for hanging','Hang near a light source'],
+    safety:['CD pieces are sharp, handle with gloves']},
+  {id:38,title:'Wooden Birdhouse',cat:'woodworking',diff:3,time:240,cost:800,
+    desc:'Build a classic birdhouse from wood scraps.',
+    mats:[7,9,24],mats_opt:[6,25],tools:[7,5,6,9,12,15],
+    steps:['Cut front and back panels (15x20cm, with peaked top)','Cut 2 side panels (12x15cm)','Cut floor (12x15cm) and 2 roof pieces (12x18cm)','Drill 4cm entrance hole in front','Sand all pieces','Assemble with nails/screws: floor, sides, front, back, roof','Drill small drainage holes in floor','Apply exterior paint or varnish','Mount on a pole or tree'],
+    safety:['Clamp all pieces when cutting and drilling','Wear safety glasses','Sand in ventilated area']},
+  {id:39,title:'Fabric Scrunchie',cat:'fashion',diff:1,time:20,cost:40,
+    desc:'Sew a trendy scrunchie from fabric scraps and an elastic band.',
+    mats:[11,12],mats_opt:[],tools:[16,1],
+    steps:['Cut fabric strip (45x10cm)','Fold lengthwise, right sides together','Sew long edge','Turn right side out','Thread elastic (18cm) through the tube','Tie elastic ends together','Tuck raw ends inside and sew opening shut'],
+    safety:['Watch fingers near needle']},
+  {id:40,title:'Solar Jar Light',cat:'electronics',diff:2,time:45,cost:350,
+    desc:'Hack a garden solar light into a jar for portable ambient lighting.',
+    mats:[14,15],mats_opt:[21,12],tools:[3,1,4],
+    steps:['Get a small garden solar light','Carefully remove the top solar panel unit','Trace the unit on the jar lid','Cut or drill a hole to fit the solar unit','Hot glue the unit into the lid','Place decorative items inside jar (glass beads, foam, flowers)','Screw lid on','Place in sun during day, glows at night'],
+    safety:['Handle glass carefully','Cut lid edges can be sharp, file smooth']},  {id:41,title:'Paper Quilling Greeting Card',cat:'paper_crafts',diff:1,time:60,cost:50,
+    desc:'Roll thin paper strips into coils and shapes to decorate a handmade greeting card.',
+    mats:[2,4],mats_opt:[19],tools:[1,11,2],
+    steps:['Cut paper into strips about 5mm wide and 25cm long','Roll each strip tightly around a toothpick or pencil tip','Let the coil loosen a little, then glue the end','Pinch coils into teardrop, eye or leaf shapes','Fold a sheet of card in half and sketch a simple flower design','Glue the shapes onto the card to fill the design','Write your message inside once the glue is dry'],
+    safety:['Use only a small dot of glue so strips do not stick to your fingers']},
+  {id:42,title:'Paper Lantern Garland',cat:'paper_crafts',diff:1,time:45,cost:30,
+    desc:'Fold and cut coloured paper into small lanterns and string them into a festive garland.',
+    mats:[2,12],mats_opt:[15,4],tools:[1,2,11],
+    steps:['Cut paper into rectangles of 15x10cm','Fold each rectangle in half lengthwise','Cut slits from the fold, stopping 1.5cm from the edge','Unfold and roll into a tube, gluing or taping the short edges','Add a thin paper strip on top as a handle','Thread all lanterns onto a long string','Hang them up, with fairy lights behind if you like'],
+    safety:['Never place real candles or hot bulbs inside paper lanterns']},
+  {id:43,title:'No Sew T Shirt Tote Bag',cat:'recycling',diff:1,time:20,cost:0,
+    desc:'Turn an old t shirt into a sturdy shopping bag without a single stitch.',
+    mats:[26],mats_opt:[],tools:[1,2,11],
+    steps:['Lay the t shirt flat and cut off both sleeves','Cut a wide scoop around the neckline to make the bag opening','Turn the shirt inside out','Cut 8cm long strips along the bottom edge, through both layers','Tie each front strip to the back strip below it with a double knot','Tie neighbouring knots together to close any gaps','Turn right side out and use it'],
+    safety:['Keep scissors closed when not cutting']},
+  {id:44,title:'Punched Tin Can Lantern',cat:'recycling',diff:2,time:90,cost:100,
+    desc:'Punch a dotted pattern into a tin can so light shines through in little stars.',
+    mats:[13,9],mats_opt:[6,15],tools:[5,11],
+    steps:['Clean the can and remove the label','Fill the can with water and freeze it overnight so it keeps its shape','Draw a dot pattern on paper and tape it around the can','Tap a nail with a hammer through each dot','Let the ice melt and dry the can fully','Paint the outside if you like','Place LED lights inside'],
+    safety:['Wear gloves, punched edges are sharp','Hold the can on a towel so it does not roll','Use LED lights, not open flames']},
+  {id:45,title:'Plastic Bottle Piggy Bank',cat:'recycling',diff:1,time:40,cost:50,
+    desc:'Turn a plastic bottle into a cute piggy bank with paint and a few foam pieces.',
+    mats:[3,6],mats_opt:[21,4],tools:[4,10],
+    steps:['Wash and dry a plastic bottle with its cap','Cut a coin slot on the side of the bottle','Paint the whole bottle pink or any colour you like','Cut ears and legs from foam or card','Glue the ears near the cap and legs underneath','Draw eyes and a nose on the cap','Let it dry before adding coins'],
+    safety:['Cut away from your body','Paint in a ventilated room']},
+  {id:46,title:'Cardboard Laptop Stand',cat:'home_utility',diff:2,time:90,cost:50,
+    desc:'Stack thick cardboard into a strong angled stand that lifts your laptop screen.',
+    mats:[1,5],mats_opt:[6],tools:[4,2,3,11],
+    steps:['Draw a right angled triangle side panel, 28cm long and 12cm tall','Cut 10 identical side panels from cardboard','Glue 5 panels together for each side to make them thick','Cut 3 cross bars of 25x5cm','Slot or glue the cross bars between the two sides','Add a small lip at the front so the laptop does not slide','Test it with a light load before full use'],
+    safety:['Use a sharp cutter on a mat and keep fingers behind the blade','Hot glue tip is very hot']},
+  {id:47,title:'Wooden Key Holder',cat:'woodworking',diff:2,time:120,cost:400,
+    desc:'Build a wall key holder from a wooden board with nails for hooks.',
+    mats:[7,9,24],mats_opt:[6,25],tools:[7,5,12,15,11],
+    steps:['Cut a board to 30x10cm','Sand all faces and round the edges','Mark 5 evenly spaced points along the bottom','Hammer a nail into each point at a slight upward angle','Paint or varnish the board and let it dry','Fix two hanging nails or hooks at the back','Hang it near your door'],
+    safety:['Clamp the board when sawing','Wear safety glasses when hammering']},
+  {id:48,title:'Popsicle Stick Phone Stand',cat:'home_utility',diff:1,time:30,cost:80,
+    desc:'Glue popsicle sticks into a small easel that holds your phone upright.',
+    mats:[18,5],mats_opt:[6],tools:[3,1],
+    steps:['Glue 6 sticks side by side with 2 cross sticks to make the back panel','Make a base the same way','Glue the back panel to the base at about 70 degrees','Add a support stick behind as a brace','Glue a single stick across the front as a lip','Let it cool and test with your phone'],
+    safety:['Hot glue burns, let it cool before touching']},
+  {id:49,title:'Fabric Coin Pouch',cat:'fashion',diff:2,time:60,cost:100,
+    desc:'Hand sew a small drawstring pouch for coins, earphones or keys.',
+    mats:[11,12],mats_opt:[19],tools:[16,1,2],
+    steps:['Cut two fabric squares of 15x15cm','Place them right sides together','Sew around three sides with small stitches','Fold the top edge over 2cm and sew to make a channel','Turn the pouch right side out','Thread yarn through the channel with a safety pin','Knot the ends and add a bead'],
+    safety:['Keep needles in a pin cushion when not using them']},
+  {id:50,title:'Old Jeans Pencil Case',cat:'recycling',diff:2,time:60,cost:0,
+    desc:'Cut up a pair of old jeans and sew a strong pencil case using the pocket as a bonus.',
+    mats:[26],mats_opt:[19],tools:[16,1,2],
+    steps:['Cut a 22x14cm piece that includes a back pocket','Cut a second piece the same size','Place right sides together and sew three sides','Fold the open edge inward and sew a hem','Turn right side out','Add a button and loop to close it'],
+    safety:['Denim is thick, use a thimble to push the needle']},
+  {id:51,title:'Jute Rope Coasters',cat:'decoration',diff:1,time:40,cost:80,
+    desc:'Coil jute rope into round coasters with a natural rustic look.',
+    mats:[23,5],mats_opt:[6],tools:[3,1],
+    steps:['Start a tight spiral with the end of the rope','Add a line of hot glue and keep coiling','Keep the spiral flat on the table as you go','Stop at about 10cm across','Cut the rope and glue the end underneath','Make a set of 4 to 6'],
+    safety:['Keep fingers away from fresh hot glue']},
+  {id:52,title:'Hanging Bottle Garden',cat:'garden',diff:2,time:90,cost:100,
+    desc:'Hang a column of cut plastic bottles on rope to grow herbs on a wall or balcony.',
+    mats:[3,23],mats_opt:[6],tools:[1,4],
+    steps:['Cut a window along the side of 4 bottles','Poke two holes on each side near the ends','Poke small drainage holes underneath','Thread two ropes through all bottles, tying knots under each one','Hang the column from a strong hook','Fill with soil and plant herbs'],
+    safety:['Make sure the hook can hold the weight of wet soil','Sand any sharp cut edges']},
+  {id:53,title:'Newspaper Seed Starter Pots',cat:'garden',diff:1,time:30,cost:0,
+    desc:'Roll newspaper into small pots for seedlings that go straight into the soil.',
+    mats:[2],mats_opt:[],tools:[1],
+    steps:['Cut newspaper into strips about 10cm wide','Roll a strip around a glass, leaving 4cm hanging below','Fold the bottom edges in to close the base','Slide the glass out','Fill with soil and plant a seed','Plant the whole pot in the ground when the seedling is ready'],
+    safety:['Wash hands after handling soil']},
+  {id:54,title:'Glass Jar Herb Garden',cat:'garden',diff:1,time:45,cost:150,
+    desc:'Grow mint, coriander or basil in a row of painted glass jars on a kitchen window.',
+    mats:[14],mats_opt:[6,23],tools:[10],
+    steps:['Clean and dry 3 glass jars','Paint labels or patterns on the outside','Add a layer of small stones at the bottom for drainage','Fill with potting soil','Plant herb seeds or cuttings','Water lightly and keep on a sunny window'],
+    safety:['Handle glass carefully','Do not overwater, jars have no drainage holes']},
+  {id:55,title:'Bamboo Pen Stand',cat:'woodworking',diff:2,time:90,cost:100,
+    desc:'Cut bamboo pieces of different heights and bundle them into a natural pen stand.',
+    mats:[27,24],mats_opt:[25,23],tools:[7,12,2],
+    steps:['Choose thick bamboo with a node near one end for a closed bottom','Cut 5 pieces of 8 to 14cm, each with a node at the base','Sand the cut edges smooth','Tie or glue the pieces together in a cluster','Varnish if you like','Let it dry and fill with pens'],
+    safety:['Clamp bamboo when sawing, it can split','Sand away splinters']},
+  {id:56,title:'Cardboard Torch',cat:'electronics',diff:1,time:45,cost:120,
+    desc:'Build a working pocket torch from cardboard, an LED and a battery.',
+    mats:[1,15,16,10],mats_opt:[6],tools:[1,4,13,11],
+    steps:['Roll cardboard into a tube that fits your battery','Strip the ends of two short wires','Connect the LED long leg to the battery plus side','Make a simple switch with a folded foil or wire contact','Connect the LED short leg back to the minus side through the switch','Fit the circuit into the tube','Test and decorate'],
+    safety:['Never connect battery ends directly, it heats up','Check LED polarity before closing the tube']},
+  {id:57,title:'Arduino Traffic Light',cat:'electronics',diff:2,time:60,cost:950,
+    desc:'Make red, yellow and green LEDs switch like a real traffic signal using Arduino.',
+    mats:[17,15,29,10],mats_opt:[1],tools:[13,8],
+    steps:['Place red, yellow and green LEDs in a row','Connect each long leg to pins 10, 11 and 12 through 220 ohm resistors','Connect all short legs to GND','Write code that turns green on for 5 seconds, yellow for 2, red for 5','Upload the code to the Arduino','Build a small cardboard pole to hold the LEDs'],
+    safety:['Always use resistors with LEDs','Unplug USB before changing wires']},
+  {id:58,title:'Fabric Wall Bunting',cat:'decoration',diff:1,time:60,cost:100,
+    desc:'Cut colourful fabric triangles and string them into bunting for a room or party.',
+    mats:[11,23],mats_opt:[4],tools:[1,2,11,16],
+    steps:['Make a cardboard triangle template, 15cm wide and 20cm tall','Trace and cut 12 triangles from fabric scraps','Fold the top edge of each triangle over the rope','Sew or glue the fold to hold it on the rope','Space triangles 3cm apart','Hang it across a wall or window'],
+    safety:['Keep scissors and needles away from small children']}
+];
+
+const VIDEOS={1: "2HIBc0zEfek", 2: "OXmo6vCADmo", 3: "pkD3W9DMdk8", 4: "kOh4ESc5Ec4", 5: "Av8iBIaG6Nc", 6: "-9hbsiJa9I4", 7: "0qdXT52dr0g", 8: "cbyxazhjDt8", 9: "j1bYZ8iffTw", 10: "RCUZCp-jlew", 11: "pZgyZ-mGQ-c", 12: "1EyhqT1gyrE", 13: "o_vyWKbk7FU", 14: "r8orRXdNDgw", 15: "O0MKcsTVGlM", 16: "pDT_ICTuVus", 17: "3_NWpeVY9-s", 18: "PHtCtB1m0Pw", 19: "OcN0C4qaIQU", 20: "ComKxjdPfjw", 21: "ztzRGJcOg18", 22: "76xWPTO1GhQ", 23: "5ebvpvnTkZw", 24: "Gz2myWJCieo", 25: "JlPp-v23aq8", 26: "HC2y2at4xko", 27: "9WsVvvS1QHg", 28: "WOiltYG4jjw", 29: "Bf1HfV9fMSA", 30: "4ip1EWyRbeQ", 31: "jt4OdHUqkmM", 32: "7V3CedUUcVs", 33: "y_Q9k7vY4AQ", 34: "c-D403LyiH0", 35: "F0FO6hKQbu4", 36: "oI5pI1rMXNQ", 37: "th7dLx-j5xs", 38: "Fc1O2O-mwT0", 39: "zatF1UuEXss", 40: "YgHoBsuUB8s", 41: "Twh0Onkb4vI", 42: "BBG7dSIe5Zc", 43: "ob0jHgnJL0g", 44: "GnFH9fLz9uE", 45: "vatrqToTKEE", 46: "GAlD_mxYCsQ", 47: "h9j2uz62DII", 48: "vM-lJTVHbvc", 49: "5IIGSRSFblM", 50: "1uFiFuIw7OA", 51: "9isIhtRu47g", 52: "lz07BPuFOTI", 53: "Q647yT1okOs", 54: "_bNfgwPz_7Q", 55: "n_JvAh9G3WE", 56: "-JaHRLJw5Hg", 57: "9yAhwb_W15o", 58: "Eau9EDiDVlg"};
+/* ═══════════════════════════════════════════
+   APP STATE
+   ═══════════════════════════════════════════ */
+let currentUser=null;
+let wizStep=0;
+let selectedMats=new Set();
+let selectedTools=new Set();
+let lastResults=[];
+let previousPage='wizard';
+
+const memStore={};
+function ls(key,val){
+  const k='diy_'+key;
+  if(val===undefined){
+    try{const v=localStorage.getItem(k);if(v!==null)return JSON.parse(v)}catch(e){}
+    return memStore[k]!==undefined?JSON.parse(memStore[k]):null;
+  }
+  memStore[k]=JSON.stringify(val);
+  try{localStorage.setItem(k,memStore[k])}catch(e){}
+}
+function notify(msg){
+  let n=document.getElementById('toast');
+  if(!n){n=document.createElement('div');n.id='toast';n.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#3a3028;color:#fff;padding:12px 20px;border-radius:8px;font-size:.9rem;z-index:999';document.body.appendChild(n)}
+  n.textContent=msg;n.style.display='block';
+  clearTimeout(n._t);n._t=setTimeout(()=>n.style.display='none',2800);
+}
+
+/* ═══════════════════════════════════════════
+   AUTH
+   ═══════════════════════════════════════════ */
+let isLogin=false;
+function toggleAuth(){
+  isLogin=!isLogin;
+  document.getElementById('authTitle').textContent=isLogin?'Welcome back':'Create your account';
+  document.getElementById('authSub').textContent=isLogin?'Log in to see your saved projects':'Find DIY projects that match your tools and skills';
+  document.getElementById('nameGroup').style.display=isLogin?'none':'block';
+  document.getElementById('authBtn').textContent=isLogin?'Log In':'Sign Up';
+  document.getElementById('authToggle').innerHTML=isLogin
+    ?'Don\'t have an account? <a href="javascript:void(0)" onclick="toggleAuth()">Sign up</a>'
+    :'Already have an account? <a href="javascript:void(0)" onclick="toggleAuth()">Log in</a>';
+}
+
+function handleAuth(e){
+  if(e)e.preventDefault();
+  const email=document.getElementById('authEmail').value.trim();
+  const pass=document.getElementById('authPass').value;
+  if(!email||!email.includes('@')){notify('Please enter a valid email');return false}
+  if(pass.length<6){notify('Password must be at least 6 characters');return false}
+  const name=document.getElementById('authName').value;
+  const users=ls('users')||{};
+  if(isLogin){
+    if(!users[email]||users[email].pass!==pass){notify('Invalid email or password');return false}
+    currentUser=users[email];
+  }else{
+    if(users[email]){notify('Account already exists. Please log in.');return false}
+    if(!name){notify('Please enter your name');return false}
+    users[email]={name,email,pass,favs:[],history:{},completed:[]};
+    ls('users',users);
+    currentUser=users[email];
+  }
+  ls('currentEmail',email);
+  enterApp();
+  return false;
+}
+
+let pendingProject=null;
+let lastPublicPage='home';
+
+function setAuthMode(login){
+  isLogin=!login;toggleAuth();
+}
+function openAuth(login,note,projectId){
+  pendingProject=projectId||null;
+  setAuthMode(login);
+  const n=document.getElementById('authNote');
+  if(note){n.textContent=note;n.style.display='block'}else{n.style.display='none'}
+  document.getElementById('navbar').style.display='none';
+  showPage('auth');
+}
+function closeAuth(){
+  pendingProject=null;
+  document.getElementById('navbar').style.display='';
+  go(lastPublicPage);
+}
+function renderNavUser(){
+  const el=document.getElementById('navUser');
+  document.getElementById('navAdmin').style.display=isAdmin()?'':'none';
+  if(currentUser){
+    el.innerHTML=`<div class="nav-avatar" aria-hidden="true">${clean(currentUser.name).charAt(0).toUpperCase()||'U'}</div><span>${clean(currentUser.name)}</span><button class="btn-logout" onclick="logout()">Log out</button>`;
+  }else{
+    el.innerHTML=`<button class="nav-login" onclick="openAuth(true)">Log in</button><button class="btn btn-primary btn-sm" onclick="openAuth(false)">Sign up free</button>`;
+  }
+}
+function logout(){
+  currentUser=null;
+  ls('currentEmail',null);
+  renderNavUser();
+  go('home');
+  notify('You are logged out');
+}
+function enterApp(){
+  document.getElementById('navbar').style.display='';
+  renderNavUser();
+  if(pendingProject){const id=pendingProject;pendingProject=null;openProject(id);}
+  else if(isAdmin())go('admin');
+  else go(lastPublicPage==='dashboard'?'dashboard':'home');
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('[data-nav]').forEach(b=>{
+    b.classList.toggle('active',b.dataset.nav===id);
+  });
+  window.scrollTo(0,0);
+}
+
+function go(page){
+  if(page==='dashboard'&&!currentUser){lastPublicPage='dashboard';openAuth(true,'Log in to see your favorites, progress and badges.');return}
+  if(page==='admin'&&!isAdmin()){openAuth(true,'Admin portal: log in with the admin account.');lastPublicPage='admin';return}
+  if(page!=='detail')lastPublicPage=page;
+  if(page==='admin'){showPage('admin');adminSec(adminCurrent);return}
+  document.getElementById('navbar').style.display='';
+  if(page==='wizard'){initWizard()}
+  if(page==='explore'){renderExplore()}
+  if(page==='dashboard'){renderDash(dashCurrentTab)}
+  if(page==='home'){renderHome()}
+  showPage(page);
+}
+
+function goBack(){
+  go(previousPage);
+}
+
+/* ═══════════════════════════════════════════
+   WIZARD
+   ═══════════════════════════════════════════ */
+const MAT_GROUPS={paper:'Paper and card',recycling:'From the recycling bin',adhesive:'Glue',finishing:'Paint and finish',wood:'Wood',hardware:'Hardware',metal:'Wire and metal',textile:'Fabric and thread',electronics:'Electronics',craft:'Craft supplies',heavy:'Cement',other:'Other'};
+const SKILLS=[[1,'Beginner','First few projects'],[2,'Intermediate','Comfortable with tools'],[3,'Advanced','Bring on the hard stuff']];
+const BUDGETS=[[300,'Under Rs. 300'],[500,'Under Rs. 500'],[1000,'Under Rs. 1,000'],[2000,'Under Rs. 2,000'],[5000,'Under Rs. 5,000']];
+const TIMES=[[30,'30 min'],[60,'1 hour'],[120,'2 hours'],[240,'4 hours'],[480,'Full day']];
+let wizInterests=new Set();
+
+function initWizard(){
+  if(currentUser&&currentUser.prefs&&!initWizard.done){const pr=currentUser.prefs;['Skill','Budget','Time'].forEach(k=>{if(pr[k])document.getElementById('wiz'+k).value=pr[k]});initWizard.done=true}
+  wizStep=0;
+  renderChips('matChips',ALL_MATERIALS,selectedMats,'mat');
+  renderChips('toolChips',ALL_TOOLS,selectedTools,'tool');
+  renderSegs();
+  showWizStep();
+}
+function renderChips(containerId,items,selectedSet,kind){
+  const c=document.getElementById(containerId);
+  const q=((document.getElementById(kind==='mat'?'matSearch':'toolSearch')||{}).value||'').toLowerCase();
+  const vis=items.filter(it=>it.name.toLowerCase().includes(q));
+  const chip=it=>`<button type="button" class="wz-chip" aria-pressed="${selectedSet.has(it.id)}" onclick="toggleChip(${it.id},'${kind}')">${it.name}</button>`;
+  if(!vis.length){c.innerHTML='<p class="text-muted">Nothing matches that filter.</p>';return}
+  if(kind==='mat'){
+    const groups={};vis.forEach(m=>{(groups[m.cat]=groups[m.cat]||[]).push(m)});
+    c.innerHTML=Object.keys(groups).map(g=>`<div class="wz-group"><h3>${MAT_GROUPS[g]||g}</h3><div class="wz-chips">${groups[g].map(chip).join('')}</div></div>`).join('');
+  }else c.innerHTML=vis.map(chip).join('');
+}
+function toggleChip(id,kind){
+  const set=kind==='mat'?selectedMats:selectedTools;
+  set.has(id)?set.delete(id):set.add(id);
+  renderChips(kind==='mat'?'matChips':'toolChips',kind==='mat'?ALL_MATERIALS:ALL_TOOLS,set,kind);
+  renderKit();
+}
+function clearPicks(kind){(kind==='mat'?selectedMats:selectedTools).clear();toggleChip(-1,kind);(kind==='mat'?selectedMats:selectedTools).delete(-1);renderChips(kind==='mat'?'matChips':'toolChips',kind==='mat'?ALL_MATERIALS:ALL_TOOLS,kind==='mat'?selectedMats:selectedTools,kind);renderKit()}
+function renderSegs(){
+  const v=id=>document.getElementById(id).value;
+  document.getElementById('segSkill').innerHTML=SKILLS.map(([n,l,d])=>`<button type="button" aria-pressed="${v('wizSkill')==n}" onclick="setSeg('wizSkill',${n})"><b>${l}</b><span>${d}</span></button>`).join('');
+  document.getElementById('segBudget').innerHTML=BUDGETS.map(([n,l])=>`<button type="button" aria-pressed="${v('wizBudget')==n}" onclick="setSeg('wizBudget',${n})">${l}</button>`).join('');
+  document.getElementById('segTime').innerHTML=TIMES.map(([n,l])=>`<button type="button" aria-pressed="${v('wizTime')==n}" onclick="setSeg('wizTime',${n})">${l}</button>`).join('');
+  document.getElementById('segInterest').innerHTML=Object.keys(CAT_COLORS).map(c=>`<button type="button" aria-pressed="${wizInterests.has(c)}" onclick="toggleInterest('${c}')"><i style="background:${CAT_COLORS[c]}"></i>${formatCat(c)}</button>`).join('');
+  renderKit();
+}
+function setSeg(id,val){document.getElementById(id).value=val;saveWizPrefs();renderSegs()}
+function toggleInterest(c){wizInterests.has(c)?wizInterests.delete(c):wizInterests.add(c);document.getElementById('wizInterest').value=[...wizInterests].join(',');renderSegs()}
+function saveWizPrefs(){
+  if(!currentUser)return;const users=ls('users');const u=users[currentUser.email];if(!u)return;
+  u.prefs={Skill:document.getElementById('wizSkill').value,Budget:document.getElementById('wizBudget').value,Time:document.getElementById('wizTime').value};
+  ls('users',users);currentUser=u;
+}
+function renderKit(){
+  const k=document.getElementById('wzKit');if(!k)return;
+  const v=id=>+document.getElementById(id).value;
+  const names=(set,list)=>[...set].map(id=>(list.find(x=>x.id===id)||{}).name).filter(Boolean);
+  const mats=names(selectedMats,ALL_MATERIALS),tools=names(selectedTools,ALL_TOOLS);
+  const pills=arr=>arr.length?`<div class="kit-pills">${arr.slice(0,8).map(n=>`<span>${n.split('/')[0]}</span>`).join('')}${arr.length>8?`<span>+${arr.length-8} more</span>`:''}</div>`:'<p class="kit-empty">Nothing yet</p>';
+  const scored=scoreAll();
+  const inReach=scored.filter(p=>p.score>=75).length;
+  const best=scored[0];
+  document.querySelectorAll('[data-info]').forEach(el=>el.innerHTML=selectedMats.size?`<b>${selectedMats.size}</b> material${selectedMats.size===1?'':'s'} · <b>${selectedTools.size}</b> tool${selectedTools.size===1?'':'s'} · <b class="hl">${inReach}</b> strong match${inReach===1?'':'es'}`:'Pick at least one material');
+  k.innerHTML=`<h3>Your kit</h3>
+   <div class="kit-sec"><div class="kit-row"><b>Materials</b><button onclick="wizGoto(0)">Edit</button></div>${pills(mats)}</div>
+   <div class="kit-sec"><div class="kit-row"><b>Tools</b><button onclick="wizGoto(1)">Edit</button></div>${pills(tools)}</div>
+   <div class="kit-sec kit-facts"><div><span>Skill</span><b>${DIFF[v('wizSkill')]}</b></div><div><span>Budget</span><b>Rs. ${v('wizBudget').toLocaleString()}</b></div><div><span>Time</span><b>${(TIMES.find(t=>t[0]==v('wizTime'))||[0,''])[1]}</b></div></div>
+   <div class="kit-reach"><b>${inReach}</b><span>projects at 75% match or more</span></div>
+   ${best&&selectedMats.size?`<button class="kit-best" onclick="openProject(${best.id})"><span>Best so far · ${best.score}%</span><b>${best.title}</b></button>`:''}`;
+}
+function showWizStep(){
+  document.querySelectorAll('.wiz-step').forEach(s=>{s.style.display=parseInt(s.dataset.ws)===wizStep?'block':'none'});
+  renderStepper();renderKit();
+  const kit=document.getElementById('wzKit');if(kit)kit.style.display=wizStep===3?'none':'';
+  document.querySelector('.wz-grid').classList.toggle('full',wizStep===3);
+}
+function renderStepper(){
+  document.querySelectorAll('#wizStepper .stepper-step').forEach(s=>{
+    const idx=parseInt(s.dataset.s);
+    s.classList.remove('done','current');
+    if(idx<wizStep)s.classList.add('done');else if(idx===wizStep)s.classList.add('current');
+    const b=s.querySelector('button');if(b)b.setAttribute('aria-current',idx===wizStep?'step':'false');
+  });
+}
+function wizGoto(n){
+  resLimit=12;
+  if(n>=1&&selectedMats.size===0){notify('Pick at least one material first');wizStep=0;showWizStep();return}
+  wizStep=n;if(n===3)runMatcher();showWizStep();window.scrollTo(0,0);
+}
+function wizNext(){
+  if(wizStep===0&&selectedMats.size===0){notify('Pick at least one material first');return}
+  wizGoto(Math.min(3,wizStep+1));
+}
+function wizPrev(){if(wizStep>0)wizGoto(wizStep-1)}
+
+/* ═══════════════════════════════════════════
+   MATCHING ALGORITHM
+   ═══════════════════════════════════════════ */
+function scoreAll(){
+  const budget=parseInt(document.getElementById('wizBudget').value);
+  const time=parseInt(document.getElementById('wizTime').value);
+  const skill=parseInt(document.getElementById('wizSkill').value);
+  const interests=(document.getElementById('wizInterest').value||'').split(',').filter(Boolean);
+  const results=PROJECTS.map(p=>{
+    const matScore=p.mats.length?p.mats.filter(mid=>selectedMats.has(mid)||canSubstitute(mid)).length/p.mats.length*100:100;
+    const toolScore=p.tools.length?p.tools.filter(tid=>selectedTools.has(tid)).length/p.tools.length*100:100;
+    const budgetScore=p.cost<=budget?100:Math.max(0,100-(p.cost-budget)/budget*100);
+    const skillScore=p.diff<=skill?100:(skill===1&&p.diff===2?50:0);
+    const timeScore=p.time<=time?100:Math.max(0,100-(p.time-time)/time*100);
+    const total=matScore*.35+toolScore*.20+budgetScore*.20+skillScore*.15+timeScore*.10;
+    return {...p,score:Math.round(total),matScore,toolScore,budgetScore,skillScore,timeScore};
+  });
+  const filtered=interests.length?results.filter(r=>interests.includes(r.cat)):results;
+  return filtered.sort((a,b)=>b.score-a.score);
+}
+function runMatcher(){
+  let list=scoreAll();
+  const sort=(document.getElementById('resSort')||{}).value||'score';
+  if(sort==='cost')list.sort((a,b)=>a.cost-b.cost||b.score-a.score);
+  if(sort==='time')list.sort((a,b)=>a.time-b.time||b.score-a.score);
+  lastResults=list;previousPage='wizard';
+  const strong=list.filter(p=>p.score>=75).length;
+  document.getElementById('resTitle').textContent=strong?`${strong} strong match${strong>1?'es':''} for you`:'Your matches';
+  document.getElementById('resSub').textContent=`${list.length} projects ranked · ${selectedMats.size} material${selectedMats.size===1?'':'s'}, ${selectedTools.size} tool${selectedTools.size===1?'':'s'}`;
+  renderResults(list,'wizResults');
+}
+
+function canSubstitute(matId){
+  const mat=ALL_MATERIALS.find(m=>m.id===matId);
+  if(!mat||!mat.sub)return false;
+  const subMat=ALL_MATERIALS.find(m=>m.code===mat.sub);
+  return subMat&&selectedMats.has(subMat.id);
+}
+
+const CAT_COLORS={decoration:'#c0607a',recycling:'#5a8a4a',woodworking:'#8b6240',electronics:'#3f6fa0',paper_crafts:'#c2621a',home_utility:'#7a6aa8',fashion:'#b84f8a',garden:'#4f8f7a'};
+const DIFF=['','Beginner','Intermediate','Advanced'];
+function timeLbl(t){return t<60?t+' min':(Math.round(t/60*10)/10)+' h'}
+function thumb(p,scoreHtml){
+  const v=VIDEOS[p.id];
+  return `<div class="pthumb" style="background:${CAT_COLORS[p.cat]||'#a67c52'}">
+    ${v?`<img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="${p.title}" loading="lazy" onerror="this.remove()" onload="if(this.naturalWidth<=120)this.remove()">`:''}
+    <span class="pthumb-cat">${formatCat(p.cat)}</span>${scoreHtml||''}</div>`;
+}
+function projectCard(p,extra,scoreHtml){
+  return `<div class="pcard" onclick="openProject(${p.id})">
+    ${thumb(p,scoreHtml)}
+    <div class="pbody">
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <div class="result-tags">
+        <span class="tag tag-neutral">${DIFF[p.diff]}</span>
+        <span class="tag tag-neutral">${timeLbl(p.time)}</span>
+        <span class="tag tag-neutral">Rs. ${p.cost}</span>
+      </div>
+      ${extra||''}
+    </div>
+  </div>`;
+}
+function scoreColor(v){return v>=75?'var(--green)':v>=50?'var(--amber)':'var(--red)'}
+function breakdown(p,collapsed){
+  if(collapsed){const inner=breakdown(p).replace('<div class="bd"><div class="bd-title">Why this score</div>','').replace(/<\/div>$/,'');
+    return `<details class="bd bd-fold" onclick="event.stopPropagation()"><summary>Why ${p.score}%?</summary>${inner}</details>`;}
+  const rows=[['Materials',p.matScore,35],['Tools',p.toolScore,20],['Budget',p.budgetScore,20],['Skill',p.skillScore,15],['Time',p.timeScore,10]];
+  return `<div class="bd"><div class="bd-title">Why this score</div>${rows.map(([l,v,w])=>{v=Math.round(v);return `<div class="bd-row" title="${l} counts for ${w}% of the score"><span>${l} <small>${w}%</small></span><div class="bd-bar"><span style="width:${v}%;background:${scoreColor(v)}"></span></div><b>${v}%</b></div>`}).join('')}</div>`;
+}
+
+function renderResults(list,containerId){
+  const c=document.getElementById(containerId);
+  if(!list.length){c.innerHTML='<div class="dash-empty">No projects match your criteria. Try selecting more materials or increasing your budget.</div>';return}
+  c.className='';
+  const lim=resLimit;
+  c.innerHTML=`<div class="pgrid">${list.slice(0,lim).map(p=>projectCard(p,breakdown(p,true),`<span class="pscore" style="background:${scoreColor(p.score)}">${p.score}% match</span>`)).join('')}</div>`+
+    (list.length>lim?`<div class="res-more"><button class="btn btn-ghost" onclick="resLimit+=12;runMatcher()">Show ${Math.min(12,list.length-lim)} more (${list.length-lim} left)</button></div>`:'');
+}
+let resLimit=12;
+
+function formatCat(c){
+  return {decoration:'Decoration',recycling:'Recycling',woodworking:'Woodworking',electronics:'Electronics',paper_crafts:'Paper Crafts',home_utility:'Home Utility',fashion:'Fashion',garden:'Garden'}[c]||c;
+}
+
+/* ═══════════════════════════════════════════
+   EXPLORE
+   ═══════════════════════════════════════════ */
+function exSet(id,val){document.getElementById(id).value=val;renderExplore()}
+function exClear(){['exploreSearch','exploreCat','exploreDiff','exTime','exCost'].forEach(i=>document.getElementById(i).value='');document.getElementById('exVideo').checked=false;document.getElementById('exSort').value='az';renderExplore()}
+function exFilter(skip){
+  const v=id=>document.getElementById(id).value;
+  const q=v('exploreSearch').toLowerCase().trim(),cat=v('exploreCat'),diff=v('exploreDiff'),t=+v('exTime'),c=v('exCost'),vid=document.getElementById('exVideo').checked;
+  return PROJECTS.filter(p=>{
+    if(q){const hay=(p.title+' '+p.desc+' '+formatCat(p.cat)+' '+p.mats.concat(p.mats_opt||[]).map(id=>(ALL_MATERIALS.find(m=>m.id===id)||{}).name||'').join(' ')).toLowerCase();if(!q.split(/\s+/).every(w=>hay.includes(w)))return false;}
+    if(skip!=='cat'&&cat&&p.cat!==cat)return false;
+    if(diff&&p.diff!==+diff)return false;
+    if(t&&p.time>t)return false;
+    if(c!==''&&p.cost>+c)return false;
+    if(vid&&!VIDEOS[p.id])return false;
+    return true;
+  });
+}
+function renderExplore(){
+  previousPage='explore';
+  const v=id=>document.getElementById(id).value;
+  const cat=v('exploreCat'),diff=v('exploreDiff');
+  const base=exFilter('cat');
+  document.getElementById('exCats').innerHTML=`<button aria-pressed="${!cat}" onclick="exSet('exploreCat','')">All <small>${base.length}</small></button>`+
+    Object.keys(CAT_COLORS).map(c=>{const n=base.filter(p=>p.cat===c).length;return `<button aria-pressed="${cat===c}" onclick="exSet('exploreCat','${c}')" ${n?'':'class="dim"'}><i style="background:${CAT_COLORS[c]}"></i>${formatCat(c)} <small>${n}</small></button>`}).join('');
+  document.getElementById('exDiffSeg').innerHTML=[['','Any'],['1','Beginner'],['2','Intermediate'],['3','Advanced']].map(([val,l])=>`<button aria-pressed="${diff===val}" onclick="exSet('exploreDiff','${val}')">${l}</button>`).join('');
+  let list=exFilter();
+  const sort=v('exSort');
+  list.sort(sort==='quick'?(a,b)=>a.time-b.time:sort==='cheap'?(a,b)=>a.cost-b.cost:sort==='easy'?(a,b)=>a.diff-b.diff||a.time-b.time:(a,b)=>a.title.localeCompare(b.title));
+  document.getElementById('exCount').textContent=`${list.length} of ${PROJECTS.length} projects`;
+  const chips=[];
+  if(v('exploreSearch'))chips.push(['exploreSearch',`“${v('exploreSearch')}”`]);
+  if(cat)chips.push(['exploreCat',formatCat(cat)]);
+  if(diff)chips.push(['exploreDiff',DIFF[diff]]);
+  if(v('exTime'))chips.push(['exTime','Up to '+timeLbl(+v('exTime'))]);
+  if(v('exCost'))chips.push(['exCost','Under Rs. '+(+v('exCost')).toLocaleString()]);
+  if(document.getElementById('exVideo').checked)chips.push(['exVideo','With video']);
+  document.getElementById('exActive').innerHTML=chips.length?chips.map(([id,l])=>`<button onclick="${id==='exVideo'?"document.getElementById('exVideo').checked=false;renderExplore()":`exSet('${id}','')`}">${l} <span aria-hidden="true">×</span><span class="visually-hidden">remove filter</span></button>`).join('')+`<button class="ex-clear" onclick="exClear()">Clear all</button>`:'';
+  const c=document.getElementById('exploreList');
+  if(!list.length){c.className='';c.innerHTML=`<div class="ex-empty"><h3>Nothing matches those filters</h3><p>Try removing a filter or searching for a material like cardboard.</p><button class="btn btn-primary" onclick="exClear()">Clear filters</button></div>`;return}
+  c.className='pgrid';
+  c.innerHTML=list.map(p=>projectCard(p)).join('');
+}
+
+/* ═══════════════════════════════════════════
+   PROJECT DETAIL
+   ═══════════════════════════════════════════ */
+function openProject(id){
+  if(!currentUser){
+    const pr=PROJECTS.find(x=>x.id===id);
+    openAuth(false,'Sign up or log in to open "'+(pr?pr.title:'this project')+'" with its video, steps and materials checklist.',id);
+    return;
+  }
+  const p=PROJECTS.find(x=>x.id===id);
+  if(!p)return;
+
+  // Record history
+  if(currentUser){
+    const users=ls('users');
+    const u=users[currentUser.email];
+    if(!u.history)u.history={};
+    u.history[id]={status:'viewed',date:new Date().toISOString()};
+    ls('users',users);
+    currentUser=u;
+  }
+
+  const isFav=(currentUser.favs||[]).includes(id);
+  const isDone=(currentUser.completed||[]).includes(id);
+  const v=VIDEOS[p.id];
+  const backLbl={explore:'Explore',wizard:'Your matches',dashboard:'Dashboard',home:'Home',admin:'Admin'}[previousPage]||'Back';
+  const heart=`<svg width="18" height="18" viewBox="0 0 24 24" fill="${isFav?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+
+  document.getElementById('detailContent').innerHTML=`
+  <nav class="crumbs" aria-label="Breadcrumb"><button onclick="goBack()">← ${backLbl}</button><span>/</span><span>${formatCat(p.cat)}</span><span>/</span><span style="color:var(--navy);font-weight:600">${p.title}</span></nav>
+
+  <section class="pd-hero">
+    <div class="pd-media">
+      ${v?(location.protocol==='file:'?`<a class="video-wrap video-poster" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/${v}/hqdefault.jpg')"><span class="vp-play" aria-hidden="true">▶</span><span class="vp-note">Watch the tutorial on YouTube</span></a>`
+      :`<div class="video-wrap"><iframe src="https://www.youtube.com/embed/${v}?rel=0" title="${p.title} video tutorial" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <a class="video-link" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Video not playing? Watch it on YouTube</a>`)
+      :`<div class="no-video" style="background:${CAT_COLORS[p.cat]||'#1F2A44'}">${formatCat(p.cat)}</div>`}
+    </div>
+    <div class="pd-info">
+      <span class="pd-cat" style="background:${CAT_COLORS[p.cat]||'#1F2A44'}">${formatCat(p.cat)}</span>
+      <h1>${p.title}</h1>
+      <p class="desc">${p.desc}</p>
+      <div class="pd-facts">
+        <div class="pd-fact"><span>Difficulty</span><b>${DIFF[p.diff]}</b></div>
+        <div class="pd-fact"><span>Time</span><b>${timeLbl(p.time)}</b></div>
+        <div class="pd-fact"><span>Estimated cost</span><b>Rs. ${p.cost}</b></div>
+        <div class="pd-fact"><span>Steps</span><b>${p.steps.length}</b></div>
+      </div>
+      <div class="pd-actions">
+        <button class="btn btn-fav ${isFav?'on':''}" onclick="toggleFav(${p.id})" aria-pressed="${isFav}">${heart}${isFav?'Saved':'Save'}</button>
+        <button class="btn btn-done" onclick="markCompleted(${p.id})" ${isDone?'disabled':''}>${isDone?'Completed ✓':'Mark as completed'}</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="pd-body">
+    <div>
+      <div class="safety-strip"><div class="safety-ic">!</div><div><b>Before you start</b><ul>${p.safety.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+      <h2>Steps</h2>
+      <div id="stepsBox"></div>
+    </div>
+    <aside class="need-card" id="needBox" aria-label="What you need"></aside>
+  </div>`;
+  showPage('detail');
+  renderSteps(p.id);
+  renderNeeds(p.id);
+}
+
+function renderNeeds(id){
+  const p=PROJECTS.find(x=>x.id===id);const box=document.getElementById('needBox');if(!p||!box)return;
+  const row=(kind,item,opt)=>{
+    if(!item)return '';
+    const set=kind==='tool'?selectedTools:selectedMats;
+    const have=set.has(item.id);
+    const sub=kind==='mat'&&!have&&canSubstitute(item.id);
+    const subName=sub?(ALL_MATERIALS.find(m=>m.code===item.sub)||{}).name:'';
+    const label=have?'<small style="color:var(--green)">Have it</small>':sub?`<small style="color:var(--green)">Use ${subName}</small>`:opt?'<small style="color:var(--amber)">Optional</small>':'<small style="color:var(--red)">Need</small>';
+    return `<label class="need-row ${have||sub?'have':''}"><input type="checkbox" ${have?'checked':''} onchange="toggleHave('${kind}',${item.id},${id})"><span class="nm">${item.name}</span>${label}</label>`;
+  };
+  const mats=p.mats.map(i=>ALL_MATERIALS.find(m=>m.id===i));
+  const opts=(p.mats_opt||[]).map(i=>ALL_MATERIALS.find(m=>m.id===i));
+  const tools=p.tools.map(i=>ALL_TOOLS.find(t=>t.id===i));
+  const missMats=mats.filter(m=>m&&!selectedMats.has(m.id)&&!canSubstitute(m.id));
+  const missTools=tools.filter(t=>t&&!selectedTools.has(t.id));
+  const missCost=missMats.reduce((a,m)=>a+(m.price||0),0);
+  const missing=missMats.length+missTools.length;
+  box.innerHTML=`<h3>What you need</h3><p class="hint">Tick what you already have.</p>
+    <div class="need-group"><h4>MATERIALS</h4>${mats.map(m=>row('mat',m,false)).join('')}</div>
+    ${opts.length?`<div class="need-group"><h4>NICE TO HAVE</h4>${opts.map(m=>row('mat',m,true)).join('')}</div>`:''}
+    <div class="need-group"><h4>TOOLS</h4>${tools.map(t=>row('tool',t,false)).join('')}</div>
+    <div class="need-sum">${missing?`<div><span class="big">${missing}</span> item${missing>1?'s':''} still needed</div><div class="text-muted">Materials to buy: about Rs. ${missCost}${missTools.length?`, plus ${missTools.length} tool${missTools.length>1?'s':''} to borrow or buy`:''}</div>`:`<div class="ok">You have everything. Start building!</div>`}</div>`;
+}
+function toggleHave(kind,itemId,projectId){
+  const set=kind==='tool'?selectedTools:selectedMats;
+  set.has(itemId)?set.delete(itemId):set.add(itemId);
+  renderNeeds(projectId);
+}
+
+function getProgress(id){return (currentUser&&currentUser.progress&&currentUser.progress[id])||[]}
+function renderSteps(id){
+  const p=PROJECTS.find(x=>x.id===id);const box=document.getElementById('stepsBox');if(!p||!box)return;
+  const done=getProgress(id);const n=p.steps.length;const k=done.length;
+  box.innerHTML=`<div class="prog-wrap"><div class="prog-label"><span>${k} of ${n} steps done</span><span>${Math.round(k/n*100)}%</span></div><div class="prog-bar"><span style="width:${k/n*100}%"></span></div></div>`+
+  p.steps.map((st,i)=>{const d=done.includes(i);return `<div class="step-item ${d?'done':''}" onclick="toggleStep(${id},${i})" role="checkbox" aria-checked="${d}" tabindex="0" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();toggleStep(${id},${i})}">
+    <div class="step-check">${d?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>':''}</div>
+    <div class="step-num">${i+1}</div><div class="step-text">${st}</div></div>`}).join('');
+}
+function toggleStep(id,i){
+  if(!currentUser)return;
+  const users=ls('users');const u=users[currentUser.email];
+  if(!u.progress)u.progress={};
+  const arr=u.progress[id]||[];const ix=arr.indexOf(i);
+  if(ix>=0)arr.splice(ix,1);else arr.push(i);
+  u.progress[id]=arr;ls('users',users);currentUser=u;
+  renderSteps(id);
+  const p=PROJECTS.find(x=>x.id===id);
+  if(arr.length===p.steps.length&&!(u.completed||[]).includes(id))notify('All steps done! Tap Mark Completed to finish it.');
+}
+
+function toggleFav(id){
+  if(!currentUser)return;
+  const users=ls('users');
+  const u=users[currentUser.email];
+  if(!u.favs)u.favs=[];
+  const idx=u.favs.indexOf(id);
+  if(idx>=0)u.favs.splice(idx,1);else u.favs.push(id);
+  ls('users',users);
+  currentUser=u;
+  openProject(id);
+}
+
+function markCompleted(id){
+  if(!currentUser)return;
+  const users=ls('users');
+  const u=users[currentUser.email];
+  if(!u.completed)u.completed=[];
+  if(!u.completed.includes(id)){u.completed.push(id);u.history[id]={status:'completed',date:new Date().toISOString()}}
+  ls('users',users);
+  currentUser=u;
+  notify('Project marked as completed!');
+  openProject(id);
+}
+
+/* ═══════════════════════════════════════════
+   DASHBOARD
+   ═══════════════════════════════════════════ */
+let dashCurrentTab='fav';
+function dashTab(tab,btn){
+  dashCurrentTab=tab;
+  document.querySelectorAll('.dash-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDash(tab);
+}
+
+const BADGES=[
+  {id:'first',name:'First Project',desc:'Complete your first project',test:u=>(u.completed||[]).length>=1},
+  {id:'three',name:'Getting Handy',desc:'Complete 3 projects',test:u=>(u.completed||[]).length>=3},
+  {id:'recycler',name:'Recycler',desc:'Complete a recycling project',test:u=>doneCat(u,'recycling')},
+  {id:'spark',name:'Electronics Starter',desc:'Complete an electronics project',test:u=>doneCat(u,'electronics')},
+  {id:'wood',name:'Woodworker',desc:'Complete a woodworking project',test:u=>doneCat(u,'woodworking')},
+  {id:'explorer',name:'Explorer',desc:'View 10 different projects',test:u=>Object.keys(u.history||{}).length>=10},
+  {id:'collector',name:'Collector',desc:'Save 5 favorites',test:u=>(u.favs||[]).length>=5},
+  {id:'steps',name:'Step by Step',desc:'Tick off 25 steps',test:u=>stepsDone(u)>=25}
+];
+function doneCat(u,cat){return (u.completed||[]).some(id=>{const p=PROJECTS.find(x=>x.id===id);return p&&p.cat===cat})}
+function stepsDone(u){return Object.values(u.progress||{}).reduce((a,b)=>a+b.length,0)}
+
+function renderDashTop(){
+  const u=currentUser;const t=document.getElementById('dashTop');if(!u||!t)return;
+  const comp=(u.completed||[]).map(id=>PROJECTS.find(p=>p.id===id)).filter(Boolean);
+  const value=comp.reduce((a,p)=>a+p.cost,0);
+  const counts={};comp.forEach(p=>counts[p.cat]=(counts[p.cat]||0)+1);
+  const top=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+  const stats=[[comp.length,'Projects completed'],[(u.favs||[]).length,'Favorites saved'],[Object.keys(u.history||{}).length,'Projects viewed'],[stepsDone(u),'Steps ticked off'],['Rs. '+value.toLocaleString(),'Worth of projects built'],[top?formatCat(top):'None yet','Top category']];
+  const earned=BADGES.filter(b=>b.test(u)).length;
+  const star='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>';
+  const lock='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  t.innerHTML=`<div class="stat-grid">${stats.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+  <h2 class="sec-h">Badges <span class="text-muted" style="font-size:.85rem;font-weight:500">${earned} of ${BADGES.length} earned</span></h2>
+  <div class="badge-grid">${BADGES.map(b=>{const ok=b.test(u);return `<div class="badge ${ok?'':'locked'}"><div class="badge-ic">${ok?star:lock}</div><div><h4>${b.name}</h4><p>${b.desc}</p></div></div>`}).join('')}</div>`;
+}
+
+function renderDash(tab){
+  previousPage='dashboard';
+  renderDashTop();
+  const c=document.getElementById('dashContent');
+  c.className='';
+  if(!currentUser){c.innerHTML='<div class="dash-empty">Please log in first.</div>';return}
+  let ids=[];
+  if(tab==='fav')ids=currentUser.favs||[];
+  else if(tab==='completed')ids=currentUser.completed||[];
+  else ids=Object.keys(currentUser.history||{}).map(Number);
+  if(!ids.length){
+    const labels={fav:'favorites',history:'viewed projects',completed:'completed projects'};
+    c.innerHTML=`<div class="dash-empty">No ${labels[tab]} yet. Go find some projects!</div>`;
+    return;
+  }
+  const list=ids.map(id=>PROJECTS.find(p=>p.id===id)).filter(Boolean);
+  c.className='pgrid';
+  c.innerHTML=list.map(p=>{
+    const d=getProgress(p.id).length;
+    const extra=d?`<div class="prog-bar" style="height:6px;margin-top:4px"><span style="width:${d/p.steps.length*100}%"></span></div><small class="text-muted">${d} of ${p.steps.length} steps</small>`:'';
+    return projectCard(p,extra);
+  }).join('');
+}
+
+/* ═══════════════════════════════════════════
+   HOME
+   ═══════════════════════════════════════════ */
+function renderHome(){
+  previousPage='home';
+  const thumb=id=>VIDEOS[id]?`https://i.ytimg.com/vi/${VIDEOS[id]}/hqdefault.jpg`:'';
+  const withVid=PROJECTS.filter(p=>VIDEOS[p.id]);
+  const pick=ids=>ids.map(id=>PROJECTS.find(p=>p.id===id)).filter(p=>p&&VIDEOS[p.id]);
+  let col=pick([6,19,12,26,14,4]);if(col.length<6)col=withVid.slice(0,6);
+  [[1,[1,3,9,33]],[2,[14,21,4,20]],[3,[6,14,54,40]],[4,[13,37,22,7]]].forEach(([n,ids])=>setPill('pill'+n,ids));
+  const gal=PROJECTS.filter(p=>VIDEOS[p.id]);
+  const card=p=>`<button class="g-card" onclick="openProject(${p.id})" style="background-image:url('${thumb(p.id)}')"><span><b>${p.title}</b><small>${DIFF[p.diff]} · ${timeLbl(p.time)}</small></span></button>`;
+  const half=Math.ceil(gal.length/2),r1=gal.slice(0,half),r2=gal.slice(half);
+  document.getElementById('galRow1').innerHTML=r1.concat(r1).map(card).join('');
+  document.getElementById('galRow2').innerHTML=r2.concat(r2).map(card).join('');
+  renderPicker();
+  const cats=Object.keys(CAT_COLORS).filter(c=>PROJECTS.some(p=>p.cat===c));
+  const beginner=PROJECTS.filter(p=>p.diff===1).length;
+
+  document.getElementById('homeCats').innerHTML=cats.map(c=>{
+    const list=PROJECTS.filter(p=>p.cat===c);const v=list.find(p=>VIDEOS[p.id]);
+    return `<button class="cat-tile" style="background:${CAT_COLORS[c]}" onclick="goCat('${c}')">${v?`<img src="${thumb(v.id)}" alt="" loading="lazy" onerror="this.remove()" onload="if(this.naturalWidth<=120)this.remove()">`:''}<strong>${formatCat(c)}</strong><span>${list.length} project${list.length>1?'s':''}</span></button>`;
+  }).join('');
+  const easy=PROJECTS.filter(p=>p.diff===1&&p.time<=60).sort((a,b)=>a.cost-b.cost).slice(0,4);
+  renderPop();
+  const w1=['Cardboard','Plastic bottles','Old jars','Newspaper','Tin cans','Old t shirts','Popsicle sticks','Bamboo','Rope','Old CDs'];
+  const w2=['Cut it','Glue it','Paint it','Wire it','Sew it','Sand it','Build it','Finish it'];
+  const fill=(arr)=>{let h='';for(let i=0;i<4;i++)h+=arr.map(x=>`<span>${x}</span>`).join('');return h};
+  document.getElementById('tilt1').innerHTML=fill(w1);
+  document.getElementById('tilt2').innerHTML=fill(w2);
+  tiltUpdate();
+  const f1=PROJECTS.find(p=>p.id===26&&VIDEOS[26])||withVid[0],f2=PROJECTS.find(p=>p.id===9&&VIDEOS[9])||withVid[1];
+  if(f1)document.getElementById('featImg1').style.backgroundImage=`url('${thumb(f1.id)}')`;
+  if(f2)document.getElementById('featImg2').style.backgroundImage=`url('${thumb(f2.id)}')`;
+  document.getElementById('footCats').innerHTML=cats.slice(0,5).map(c=>`<button onclick="goCat('${c}')">${formatCat(c)}</button>`).join('');
+  const nb=document.querySelector('.nav-brand svg');if(nb)document.getElementById('footBrand').innerHTML=nb.outerHTML+'DIY Matcher';
+}
+const PICK_CODES=['cardboard','paper','plastic_bottles','glue','glass_jars','fabric','yarn','popsicle_sticks','wood_planks','led','old_clothes','paint'];
+let homePicks=new Set();
+function renderPicker(){
+  const items=PICK_CODES.map(c=>ALL_MATERIALS.find(m=>m.code===c)).filter(Boolean);
+  document.getElementById('pickChips').innerHTML=items.map(m=>`<button type="button" aria-pressed="${homePicks.has(m.id)}" onclick="togglePick(${m.id})">${m.name.split('/')[0]}</button>`).join('');
+  const live=document.getElementById('pickLive');
+  if(!homePicks.size){live.textContent='';return}
+  const uses=PROJECTS.filter(p=>p.mats.some(id=>homePicks.has(id))).length;
+  const full=PROJECTS.filter(p=>p.mats.every(id=>homePicks.has(id)||(()=>{const m=ALL_MATERIALS.find(x=>x.id===id);const sub=m&&m.sub&&ALL_MATERIALS.find(x=>x.code===m.sub);return sub&&homePicks.has(sub.id)})())).length;
+  live.innerHTML=`<span>${uses}</span> projects use these${full?` · ${full} need nothing else`:''}`;
+}
+function togglePick(id){homePicks.has(id)?homePicks.delete(id):homePicks.add(id);renderPicker()}
+function pickGo(){
+  if(!homePicks.size){notify('Tap at least one material first');return}
+  selectedMats=new Set(homePicks);
+  go('wizard');wizStep=1;showWizStep();
+}
+let popMode='beginner';
+const POP={
+  beginner:p=>p.diff===1,
+  quick:p=>p.time<=60,
+  cheap:p=>p.cost<=100,
+  recycle:p=>p.cat==='recycling'||p.mats.some(id=>{const m=ALL_MATERIALS.find(x=>x.id===id);return m&&m.cat==='recycling'})
+};
+function setPop(m){
+  popMode=m;
+  document.querySelectorAll('#popTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.pop===m));
+  renderPop();
+}
+function renderPop(){
+  const SORT={beginner:(a,b)=>b.steps.length-a.steps.length||a.id-b.id,quick:(a,b)=>a.time-b.time||a.cost-b.cost,cheap:(a,b)=>a.cost-b.cost||b.diff-a.diff,recycle:(a,b)=>a.time-b.time||b.id-a.id};
+  const list=PROJECTS.filter(POP[popMode]).sort((a,b)=>(VIDEOS[b.id]?1:0)-(VIDEOS[a.id]?1:0)||SORT[popMode](a,b)).slice(0,5);
+  const el=document.getElementById('homeFeatured');
+  if(!list.length){el.innerHTML='<div class="dash-empty">No projects here yet.</div>';return}
+  const img=p=>VIDEOS[p.id]?`background-image:url('https://i.ytimg.com/vi/${VIDEOS[p.id]}/hqdefault.jpg')`:`background:${CAT_COLORS[p.cat]}`;
+  const [big,...rest]=list;
+  el.innerHTML=`<article class="b-big" onclick="openProject(${big.id})" style="${img(big)}">
+      <div class="b-big-body">
+        <span class="b-cat">${formatCat(big.cat)}</span>
+        <h3>${big.title}</h3>
+        <p>${big.desc}</p>
+        <div class="b-meta"><span>${DIFF[big.diff]}</span><span>${timeLbl(big.time)}</span><span>Rs. ${big.cost}</span></div>
+        <span class="b-open">Open project →</span>
+      </div>
+    </article>`+rest.map((p,i)=>`<article class="b-small" onclick="openProject(${p.id})">
+      <div class="b-img" style="${img(p)}"><span class="b-num">0${i+2}</span></div>
+      <div class="b-small-body"><h4>${p.title}</h4><div class="b-meta dark"><span>${DIFF[p.diff]}</span><span>${timeLbl(p.time)}</span><span>Rs. ${p.cost}</span></div></div>
+    </article>`).join('');
+}
+function tiltUpdate(){
+  const z=document.getElementById('tiltZone');if(!z||!z.offsetParent)return;
+  const r=z.getBoundingClientRect(),vh=window.innerHeight||800;
+  const prog=Math.max(-1,Math.min(1,((r.top+r.height/2)-vh/2)/(vh/2)));
+  const k=1-Math.abs(prog);
+  const a1=-(1.2+1.6*k),a2=0.6+1.1*k;
+  const shift=prog*90;
+  const t1=document.querySelector('.t1'),t2=document.querySelector('.t2');
+  if(t1)t1.style.transform=`translate(-50%,-50%) rotate(${a1}deg) translateX(${shift}px)`;
+  if(t2)t2.style.transform=`translate(-50%,-50%) rotate(${a2}deg) translateX(${-shift}px)`;
+}
+window.addEventListener('scroll',()=>{if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(tiltUpdate)},{passive:true});
+window.addEventListener('resize',tiltUpdate);
+function setPill(elId,ids){
+  const el=document.getElementById(elId);if(!el)return;
+  const list=ids.filter(id=>VIDEOS[id]);
+  const tryNext=i=>{
+    if(i>=list.length){el.style.backgroundImage='';el.classList.add('pill-empty');return}
+    const im=new Image();
+    im.onload=()=>{if(im.naturalWidth>120){el.style.backgroundImage=`url('${im.src}')`;el.classList.remove('pill-empty')}else tryNext(i+1)};
+    im.onerror=()=>tryNext(i+1);
+    im.src=`https://i.ytimg.com/vi/${VIDEOS[list[i]]}/hqdefault.jpg`;
+  };
+  tryNext(0);
+}
+function homeSearch(){
+  const q=document.getElementById('homeQ').value.trim();
+  document.getElementById('exploreSearch').value=q;
+  document.getElementById('exploreCat').value='';
+  document.getElementById('exploreDiff').value='';
+  go('explore');
+}
+function goCat(c){
+  document.getElementById('exploreCat').value=c;
+  document.getElementById('exploreSearch').value='';
+  document.getElementById('exploreDiff').value='';
+  go('explore');
+}
+
+/* ═══════════════════════════════════════════
+   CATALOG PERSISTENCE + ADMIN
+   ═══════════════════════════════════════════ */
+const ADMIN_EMAIL='admin@diymatcher.com';
+let deletedIds=[];
+function saveCatalog(){ls('catalog',{projects:PROJECTS,videos:VIDEOS,materials:ALL_MATERIALS,tools:ALL_TOOLS,deleted:deletedIds})}
+function loadCatalog(){
+  const c=ls('catalog');if(!c)return;
+  const seed=PROJECTS.slice(),deleted=c.deleted||[];
+  const extra=seed.filter(p=>!c.projects.some(x=>x.id===p.id)&&!deleted.includes(p.id));
+  PROJECTS.splice(0,PROJECTS.length,...c.projects,...extra);
+  ALL_MATERIALS.splice(0,ALL_MATERIALS.length,...c.materials);
+  ALL_TOOLS.splice(0,ALL_TOOLS.length,...c.tools);
+  const seedV={...VIDEOS};
+  Object.keys(VIDEOS).forEach(k=>delete VIDEOS[k]);Object.assign(VIDEOS,c.videos);
+  PROJECTS.forEach(p=>{if(seedV[p.id]&&!VIDEOS[p.id])VIDEOS[p.id]=seedV[p.id]});
+  deletedIds=c.deleted||[];
+}
+function seedAdmin(){
+  const users=ls('users')||{};
+  if(!users[ADMIN_EMAIL]){users[ADMIN_EMAIL]={name:'Admin',email:ADMIN_EMAIL,pass:'admin123',role:'admin',favs:[],history:{},completed:[],created:new Date().toISOString()};ls('users',users)}
+}
+function isAdmin(){return currentUser&&currentUser.role==='admin'}
+function clean(t){return String(t||'').replace(/[<>]/g,'').trim()}
+function ytId(u){u=String(u||'').trim();const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:'')}
+
+let adminCurrent='analytics',editingId=null;
+function adminSec(sec,id){
+  adminCurrent=sec;editingId=sec==='form'?(id||null):null;
+  document.querySelectorAll('[data-asec]').forEach(b=>b.classList.toggle('active',b.dataset.asec===sec));
+  ({analytics:renderAnalytics,projects:renderAdminProjects,form:renderProjectForm,users:renderAdminUsers,catalog:renderCatalog})[sec]();
+  window.scrollTo(0,0);
+}
+function hbars(rows,color){
+  const max=Math.max(1,...rows.map(r=>r[1]));
+  return rows.map(([n,v])=>`<div class="hbar"><span class="hbar-name" title="${n}">${n}</span><div class="hbar-track"><span style="width:${v/max*100}%;background:${color}"></span></div><b>${v}</b></div>`).join('')||'<p class="text-muted" style="font-size:.85rem">No data yet.</p>';
+}
+function renderAnalytics(){
+  const users=Object.values(ls('users')||{}).filter(u=>u.role!=='admin');
+  const views={},favs={},done={};
+  users.forEach(u=>{Object.keys(u.history||{}).forEach(id=>views[id]=(views[id]||0)+1);(u.favs||[]).forEach(id=>favs[id]=(favs[id]||0)+1);(u.completed||[]).forEach(id=>done[id]=(done[id]||0)+1)});
+  const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+  const totalSteps=users.reduce((a,u)=>a+stepsDone(u),0);
+  const name=id=>{const p=PROJECTS.find(x=>x.id==id);return p?p.title:'Deleted project'};
+  const top=(o)=>Object.keys(o).sort((a,b)=>o[b]-o[a]).slice(0,6).map(id=>[name(id),o[id]]);
+  const byCat=Object.keys(CAT_COLORS).map(c=>[formatCat(c),PROJECTS.filter(p=>p.cat===c).length]);
+  const byDiff=[1,2,3].map(d=>[DIFF[d],PROJECTS.filter(p=>p.diff===d).length]);
+  const conv=sum(views)?Math.round(sum(done)/sum(views)*100):0;
+  document.getElementById('adminMain').innerHTML=`
+  <div class="admin-head"><h2>Analytics</h2><span class="text-muted" style="font-size:.85rem">Live from data saved in this browser</span></div>
+  <div class="stat-grid">
+    ${[[users.length,'Registered users'],[PROJECTS.length,'Projects'],[sum(views),'Project views'],[sum(favs),'Favorites'],[sum(done),'Completions'],[conv+'%','Views that ended in completion'],[totalSteps,'Steps ticked off']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')}
+  </div>
+  <div class="chart-grid">
+    <div class="chart-card"><h3>Most viewed projects</h3>${hbars(top(views),'var(--orange)')}</div>
+    <div class="chart-card"><h3>Most completed projects</h3>${hbars(top(done),'var(--green)')}</div>
+    <div class="chart-card"><h3>Most favorited projects</h3>${hbars(top(favs),'var(--red)')}</div>
+    <div class="chart-card"><h3>Projects by category</h3>${hbars(byCat,'var(--kraft)')}</div>
+    <div class="chart-card"><h3>Projects by difficulty</h3>${hbars(byDiff,'var(--amber)')}</div>
+  </div>`;
+}
+function renderAdminProjects(){
+  const q=(document.getElementById('apSearch')||{}).value||'';
+  const list=PROJECTS.filter(p=>p.title.toLowerCase().includes(q.toLowerCase()));
+  document.getElementById('adminMain').innerHTML=`
+  <div class="admin-head"><h2>Projects (${PROJECTS.length})</h2><div style="display:flex;gap:8px"><input id="apSearch" placeholder="Search projects" value="${q}" oninput="renderAdminProjects();const e=document.getElementById('apSearch');e.focus();e.setSelectionRange(e.value.length,e.value.length)" style="padding:9px 12px;border:1.5px solid var(--sand);border-radius:8px;font-family:var(--font-body)"><button class="btn btn-primary btn-sm" onclick="adminSec('form')">+ Add project</button></div></div>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Title</th><th>Category</th><th>Difficulty</th><th>Time</th><th>Cost</th><th>Video</th><th></th></tr></thead><tbody>
+  ${list.map(p=>`<tr><td>${p.id}</td><td><b>${p.title}</b></td><td>${formatCat(p.cat)}</td><td>${DIFF[p.diff]}</td><td>${timeLbl(p.time)}</td><td>Rs. ${p.cost}</td><td>${VIDEOS[p.id]?'Yes':'No'}</td>
+  <td style="white-space:nowrap"><button class="act" onclick="adminView(${p.id})">View</button><button class="act" onclick="adminSec('form',${p.id})">Edit</button><button class="act del" onclick="deleteProject(${p.id})">Delete</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+function adminView(id){previousPage='admin';openProject(id)}
+function deleteProject(id){
+  const p=PROJECTS.find(x=>x.id===id);if(!p)return;
+  if(!confirm('Delete "'+p.title+'"? Users will no longer see it.'))return;
+  PROJECTS.splice(PROJECTS.indexOf(p),1);delete VIDEOS[id];deletedIds.push(id);saveCatalog();
+  notify('Project deleted');renderAdminProjects();
+}
+function picks(name,items,selected){return `<div class="pick-grid">${items.map(i=>`<label><input type="checkbox" name="${name}" value="${i.id}" ${selected.includes(i.id)?'checked':''}>${i.name}</label>`).join('')}</div>`}
+function renderProjectForm(){
+  const p=editingId?PROJECTS.find(x=>x.id===editingId):null;
+  const v=p||{title:'',cat:'decoration',diff:1,time:60,cost:100,desc:'',mats:[],mats_opt:[],tools:[],steps:[],safety:[]};
+  document.getElementById('adminMain').innerHTML=`
+  <div class="admin-head"><h2>${p?'Edit project':'Add a new project'}</h2>${p?`<button class="btn btn-secondary btn-sm" onclick="adminSec('projects')">Cancel</button>`:''}</div>
+  <div class="card">
+    <div class="form-group"><label for="fTitle">Project title</label><input id="fTitle" value="${v.title}" placeholder="Cardboard Bookend"></div>
+    <div class="form-row">
+      <div class="form-group"><label for="fCat">Category</label><select id="fCat">${Object.keys(CAT_COLORS).map(c=>`<option value="${c}" ${v.cat===c?'selected':''}>${formatCat(c)}</option>`).join('')}</select></div>
+      <div class="form-group"><label for="fDiff">Difficulty</label><select id="fDiff">${[1,2,3].map(d=>`<option value="${d}" ${v.diff===d?'selected':''}>${DIFF[d]}</option>`).join('')}</select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label for="fTime">Time (minutes)</label><input id="fTime" type="number" min="5" value="${v.time}"></div>
+      <div class="form-group"><label for="fCost">Estimated cost (Rs.)</label><input id="fCost" type="number" min="0" value="${v.cost}"></div>
+    </div>
+    <div class="form-group"><label for="fDesc">Description</label><textarea id="fDesc" rows="2">${v.desc}</textarea></div>
+    <div class="form-group"><label>Required materials</label>${picks('fMats',ALL_MATERIALS,v.mats)}</div>
+    <div class="form-group"><label>Optional materials</label>${picks('fOpt',ALL_MATERIALS,v.mats_opt||[])}</div>
+    <div class="form-group"><label>Tools</label>${picks('fTools',ALL_TOOLS,v.tools)}</div>
+    <div class="form-group"><label for="fSteps">Steps (one per line)</label><textarea id="fSteps" rows="6">${v.steps.join('\n')}</textarea></div>
+    <div class="form-group"><label for="fSafety">Safety notes (one per line)</label><textarea id="fSafety" rows="3">${v.safety.join('\n')}</textarea></div>
+    <div class="form-group"><label for="fVid">YouTube video link (optional)</label><input id="fVid" value="${p&&VIDEOS[p.id]?'https://www.youtube.com/watch?v='+VIDEOS[p.id]:''}" placeholder="https://www.youtube.com/watch?v=..."></div>
+    <button class="btn btn-primary" onclick="saveProject()">${p?'Save changes':'Add project'}</button>
+    <div id="formErr" class="form-err" role="alert"></div>
+  </div>`;
+}
+function saveProject(){
+  const g=id=>document.getElementById(id).value;
+  const checked=n=>[...document.querySelectorAll('input[name="'+n+'"]:checked')].map(i=>+i.value);
+  const lines=t=>t.split('\n').map(clean).filter(Boolean);
+  const data={title:clean(g('fTitle')),cat:g('fCat'),diff:+g('fDiff'),time:+g('fTime'),cost:+g('fCost'),desc:clean(g('fDesc')),mats:checked('fMats'),mats_opt:checked('fOpt').filter(id=>!checked('fMats').includes(id)),tools:checked('fTools'),steps:lines(g('fSteps')),safety:lines(g('fSafety'))};
+  const vid=ytId(g('fVid'));
+  const err=[];
+  if(!data.title)err.push('Add a title.');
+  if(!data.desc)err.push('Add a description.');
+  if(!(data.time>0))err.push('Time must be more than 0.');
+  if(!(data.cost>=0))err.push('Cost cannot be negative.');
+  if(!data.mats.length)err.push('Pick at least one required material.');
+  if(data.steps.length<2)err.push('Add at least 2 steps.');
+  if(g('fVid').trim()&&!vid)err.push('That YouTube link does not look right.');
+  if(PROJECTS.some(p=>p.title.toLowerCase()===data.title.toLowerCase()&&p.id!==editingId))err.push('A project with this title already exists.');
+  if(err.length){document.getElementById('formErr').innerHTML=err.join('<br>');return}
+  if(!data.safety.length)data.safety=['Work carefully and keep tools away from children'];
+  let id=editingId;
+  if(id){Object.assign(PROJECTS.find(p=>p.id===id),data)}
+  else{id=Math.max(0,...PROJECTS.map(p=>p.id))+1;PROJECTS.push({id,...data})}
+  if(vid)VIDEOS[id]=vid;else delete VIDEOS[id];
+  saveCatalog();
+  notify(editingId?'Project updated':'Project added');
+  adminSec('projects');
+}
+function renderAdminUsers(){
+  const users=Object.values(ls('users')||{});
+  document.getElementById('adminMain').innerHTML=`
+  <div class="admin-head"><h2>Users (${users.filter(u=>u.role!=='admin').length})</h2></div>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Viewed</th><th>Favorites</th><th>Completed</th><th>Steps</th><th></th></tr></thead><tbody>
+  ${users.map(u=>`<tr><td><b>${clean(u.name)}</b></td><td>${clean(u.email)}</td><td>${u.role==='admin'?'<span class="tag tag-amber">Admin</span>':'<span class="tag tag-neutral">User</span>'}</td><td>${Object.keys(u.history||{}).length}</td><td>${(u.favs||[]).length}</td><td>${(u.completed||[]).length}</td><td>${stepsDone(u)}</td>
+  <td>${u.role==='admin'?'':`<button class="act del" onclick="deleteUser('${u.email}')">Delete</button>`}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+function deleteUser(email){
+  if(!confirm('Delete user '+email+' and all their saved data?'))return;
+  const users=ls('users');delete users[email];ls('users',users);
+  notify('User deleted');renderAdminUsers();
+}
+function renderCatalog(){
+  const used=(kind,id)=>PROJECTS.filter(p=>kind==='mat'?(p.mats.includes(id)||(p.mats_opt||[]).includes(id)):p.tools.includes(id)).length;
+  const table=(kind,items)=>`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th>${kind==='mat'?'<th>Price (Rs.)</th>':''}<th>Used in</th><th></th></tr></thead><tbody>
+  ${items.map(i=>`<tr><td>${i.name}</td>${kind==='mat'?`<td>${i.price}</td>`:''}<td>${used(kind,i.id)} projects</td><td>${used(kind,i.id)?'':`<button class="act del" onclick="deleteItem('${kind}',${i.id})">Delete</button>`}</td></tr>`).join('')}</tbody></table></div>`;
+  document.getElementById('adminMain').innerHTML=`
+  <div class="admin-head"><h2>Materials &amp; tools</h2></div>
+  <div class="chart-grid" style="margin-top:0">
+    <div><h3 class="sec-h">Materials (${ALL_MATERIALS.length})</h3>
+      <div class="card" style="padding:14px;margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <input id="nMat" placeholder="New material" style="flex:1;min-width:140px;padding:9px 12px;border:1.5px solid var(--sand);border-radius:8px">
+        <input id="nMatPrice" type="number" min="0" placeholder="Rs." style="width:80px;padding:9px 12px;border:1.5px solid var(--sand);border-radius:8px">
+        <button class="btn btn-primary btn-sm" onclick="addItem('mat')">Add</button></div>
+      ${table('mat',ALL_MATERIALS)}</div>
+    <div><h3 class="sec-h">Tools (${ALL_TOOLS.length})</h3>
+      <div class="card" style="padding:14px;margin-bottom:12px;display:flex;gap:8px">
+        <input id="nTool" placeholder="New tool" style="flex:1;padding:9px 12px;border:1.5px solid var(--sand);border-radius:8px">
+        <button class="btn btn-primary btn-sm" onclick="addItem('tool')">Add</button></div>
+      ${table('tool',ALL_TOOLS)}</div>
+  </div>
+  <p class="text-muted" style="font-size:.8rem;margin-top:12px">Items used by a project cannot be deleted. Remove them from those projects first.</p>`;
+}
+function addItem(kind){
+  const name=clean(document.getElementById(kind==='mat'?'nMat':'nTool').value);
+  if(!name){notify('Type a name first');return}
+  const list=kind==='mat'?ALL_MATERIALS:ALL_TOOLS;
+  if(list.some(i=>i.name.toLowerCase()===name.toLowerCase())){notify('That already exists');return}
+  const id=Math.max(0,...list.map(i=>i.id))+1;
+  const code=name.toLowerCase().replace(/[^a-z0-9]+/g,'_');
+  if(kind==='mat')list.push({id,code,name,cat:'other',price:Math.max(0,+document.getElementById('nMatPrice').value||0),sub:null});
+  else list.push({id,code,name});
+  saveCatalog();notify(name+' added');renderCatalog();
+}
+function deleteItem(kind,id){
+  const list=kind==='mat'?ALL_MATERIALS:ALL_TOOLS;const i=list.findIndex(x=>x.id===id);
+  if(i<0||!confirm('Delete '+list[i].name+'?'))return;
+  list.splice(i,1);saveCatalog();renderCatalog();
+}
+
+/* ═══════════════════════════════════════════
+   BOOT
+   ═══════════════════════════════════════════ */
+window.addEventListener("scroll",()=>{const n=document.getElementById("navbar");if(n)n.classList.toggle("scrolled",window.scrollY>10)},{passive:true});
+(function boot(){
+  loadCatalog();
+  seedAdmin();
+  const email=ls('currentEmail');
+  if(email){
+    const users=ls('users')||{};
+    if(users[email])currentUser=users[email];
+  }
+  renderNavUser();
+  go('home');
+})();
+</script>
+</body>
+</html>
